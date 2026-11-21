@@ -24,7 +24,7 @@ public class Student {
     private String last_name;
 
     @Column(nullable = false)
-    private int age;
+    private Integer age;
 
     @Column(unique = true, nullable = false)
     private String email;
@@ -45,7 +45,7 @@ public class Student {
     }
 
     // Constructor with parameters
-    public Student(String first_name, String last_name, int age, String email, String password, String role) {
+    public Student(String first_name, String last_name, Integer age, String email, String password, String role) {
         this.first_name = first_name;
         this.last_name = last_name;
         this.age = age;
@@ -80,11 +80,11 @@ public class Student {
         this.last_name = last_name;
     }
 
-    public int getAge() {
+    public Integer getAge() {
         return age;
     }
 
-    public void setAge(int age) {
+    public void setAge(Integer age) {
         this.age = age;
     }
 
