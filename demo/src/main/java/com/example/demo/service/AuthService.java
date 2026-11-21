@@ -33,7 +33,7 @@ public class AuthService implements UserDetailsService {
         student.setAge(studentDTO.getAge());
         student.setEmail(studentDTO.getEmail());
         // Hash the password before saving
-        String hashPassword = passwordEncoder.encode(student.getPassword());
+        String hashPassword = passwordEncoder.encode(studentDTO.getPassword());
         student.setPassword(hashPassword);
         return studentRepository.save(student);
     }

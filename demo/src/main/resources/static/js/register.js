@@ -10,9 +10,12 @@ const passwordInput = document.getElementById('password');
 formRegister.addEventListener("submit", async function(e) {
     e.preventDefault();
 
-    // Si les données sont correctes, on peut les stocker
-    const data = {firstname: firstnameInput.value.trim(), lastname: lastnameInput.value.trim(), age: ageInput.value.trim(), email: emailInput.value.trim(), password: passwordInput.value.trim()};
+    console.log("Événement submit détecté !");
 
+    // Si les données sont correctes, on peut les stocker
+    const data = {first_name: firstnameInput.value.trim(), last_name: lastnameInput.value.trim(), age: Number(ageInput.value), email: emailInput.value.trim(), password: passwordInput.value.trim()};
+
+    console.log("Données envoyées :", data);
     try {
         // Appel API et envoi des données
         const response = await fetch("/api/auth/register", {

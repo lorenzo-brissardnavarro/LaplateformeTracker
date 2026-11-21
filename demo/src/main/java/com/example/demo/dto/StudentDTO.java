@@ -9,8 +9,6 @@ import jakarta.validation.constraints.Size;
 
 public class StudentDTO {
 
-    private Long id;
-
     @NotBlank(message = "Le prénom est obligatoire")
     private String first_name;
 
@@ -45,13 +43,6 @@ public class StudentDTO {
 
 
     // Getters and Setters
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
 
     public String getFirst_name() {
         return first_name;
