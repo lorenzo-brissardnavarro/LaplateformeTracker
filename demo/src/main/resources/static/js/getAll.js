@@ -10,7 +10,22 @@ document.addEventListener("DOMContentLoaded", async () => {
       throw new Error(`Erreur HTTP : ${response.status}`);
     }
     const data = await response.json();
-    console.log(data);
+
+    const tbody = document.getElementById("textTab");
+
+    data.forEach((student) => {
+        const tr = document.createElement("tr");
+
+        const tdNom = document.createElement("td");
+        tdNom.textContent = student.last_name;
+
+        const tdPrenom = document.createElement("td");
+        tdPrenom.textContent = student.first_name;
+
+        tr.append(tdNom, tdPrenom);
+        tbody.appendChild(tr);
+    });
+
   } catch (error) {
     console.error("Échec de la requête :", error);
   }
