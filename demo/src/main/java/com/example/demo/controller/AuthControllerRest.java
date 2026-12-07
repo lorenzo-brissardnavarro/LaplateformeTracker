@@ -21,6 +21,7 @@ import jakarta.validation.Valid;
 
 import com.example.demo.dto.StudentDTO;
 import com.example.demo.dto.StudentLoginDTO;
+import com.example.demo.dto.StudentResponseDTO;
 import com.example.demo.service.AuthService;
 
 @RestController
@@ -44,16 +45,18 @@ public class AuthControllerRest {
 
     
     @PostMapping("/login")
-    public ResponseEntity<String> loginStudent(@Valid @RequestBody StudentLoginDTO studentLoginDTO, HttpServletRequest request, HttpServletResponse response) {
+    public ResponseEntity<StudentResponseDTO> loginStudent(@Valid @RequestBody StudentLoginDTO studentLoginDTO, StudentResponseDTO studentResponseDTO, HttpServletRequest request, HttpServletResponse response) {
         try {
             Authentication auth = authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(studentLoginDTO.getEmail(), studentLoginDTO.getPassword()));
             SecurityContext context = SecurityContextHolder.createEmptyContext();
             context.setAuthentication(auth);
             SecurityContextHolder.setContext(context);
             securityContextRepository.saveContext(context, request, response);
-            return ResponseEntity.ok("Connexion réussie !");
+            studentResponseDTO.setMessage("Connexion réussie !");
+            studentResponseDTO.setRole(auth.getAuthorities().iterator().next().getAuthority());
+            return ResponseEntity.ok(studentResponseDTO);
         } catch (AuthenticationException e) {
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Email ou mot de passe incorrect");
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(studentResponseDTO);
         }
     }
 

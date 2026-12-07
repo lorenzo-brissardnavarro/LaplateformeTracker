@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin</title>
+    <meta name="_csrf" th:content="${_csrf.token}" />
+    <meta name="_csrf_header" th:content="${_csrf.headerName}" />
+</head>
+<body>
+    <div sec:authorize="isAuthenticated()">
+        <h1>Admin</h1>
+        <h2>Bienvenue sur votre espace administratif</h2>
+        <p>Bonjour <span sec:authentication="name">Username</span></p>
+    </div>
+
+    <button id="logoutButton">Se déconnecter</button>
+
+    <table id="tab">
+        <thead>
+            <tr>
+            <th>Nom</th>
+            <th>Prénom</th>
+            </tr>
+        </thead>
+        <tbody id="textTab"></tbody>
+    </table>
+
+    <script th:src="@{/js/getAll.js}" defer></script>
+    <script th:src="@{/js/logout.js}" defer></script>
+</body>
+</html>

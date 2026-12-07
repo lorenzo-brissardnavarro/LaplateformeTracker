@@ -31,5 +31,11 @@ public class AuthController {
     public String showIntranetPage() {
         return "intranet";
     }
+
+    // Display the admin page
+    @GetMapping("/admin")
+    public String showAdminPage() {
+        return "admin";
+    }
     
 }
