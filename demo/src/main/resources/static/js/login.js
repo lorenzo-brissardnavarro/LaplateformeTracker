@@ -1,0 +1,34 @@
+// Variables pour les champs du formulaire
+const formLogin = document.getElementById('loginForm');
+const emailInput = document.getElementById('email');
+const passwordInput = document.getElementById('password');
+
+
+formLogin.addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    // Si les données sont correctes, on peut les stocker
+    const data = {email: emailInput.value.trim(), password: passwordInput.value.trim()};
+
+    try {
+        // Appel API et envoi des données
+        const response = await fetch("/api/auth/login", {
+        method: "POST",
+        credentials: 'same-origin',
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(data)
+        });
+
+        if (response.ok) {
+            window.location.href = "/intranet";
+        } else {
+            const error = await response.text();
+            alert(error);
+        }
+    } catch (error) {
+        console.error(error);
+    }
+
+});
