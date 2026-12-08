@@ -4,6 +4,7 @@ import com.example.demo.model.Grade;
 import java.util.List;
 import com.example.demo.repository.GradeRepository;
 import com.example.demo.dto.GradeDTO;
+import com.example.demo.dto.GradeUpdateDTO;
 import com.example.demo.repository.StudentRepository;
 import com.example.demo.model.Student;
 
@@ -31,5 +32,14 @@ public class GradeService {
             grade.setStudent(student);
         }
         gradeRepository.save(grade);
+    }
+
+    public void updateGrade(Long id, GradeUpdateDTO gradeUpdateDTO) {
+        Grade grade = gradeRepository.findById(id).orElse(null);
+        if (grade != null) {
+            grade.setSubject(gradeUpdateDTO.getSubject());
+            grade.setValue(gradeUpdateDTO.getValue());
+            gradeRepository.save(grade);
+        }
     }
 }

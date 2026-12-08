@@ -8,12 +8,15 @@ import com.example.demo.service.GradeService;
 import jakarta.validation.Valid;
 
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 
 import com.example.demo.model.Grade;
 import java.util.List;
-import org.springframework.web.bind.annotation.PostMapping;
+
 import org.springframework.web.bind.annotation.RequestBody;
 import com.example.demo.dto.GradeDTO;
+import com.example.demo.dto.GradeUpdateDTO;
 
 
 @RestController
@@ -35,6 +38,11 @@ public class GradeControllerRest {
     public String addGrade(@Valid @RequestBody GradeDTO gradeDTO) {
         gradeService.addGrade(gradeDTO);
         return "Note ajoutée avec succès !";
+    }
+
+    @PutMapping("/update/{id}")
+    public void putGrade(@PathVariable Long id, @Valid @RequestBody GradeUpdateDTO gradeUpdateDTO) {
+        gradeService.updateGrade(id, gradeUpdateDTO);
     }
     
     
