@@ -25,7 +25,7 @@ public class SecurityConfig {
                 .requestMatchers("/api/auth/login").permitAll()
                 .requestMatchers("/js/**", "/css/**", "/images/**").permitAll()
                 .requestMatchers("/intranet", "/api/students/me").hasRole("STUDENT")
-                .requestMatchers("/admin", "/api/students/**").hasRole("ADMIN")
+                .requestMatchers("/admin", "/grades", "/api/students/**").hasRole("ADMIN")
                 .anyRequest().authenticated()
             )
             .csrf(csrf -> csrf.ignoringRequestMatchers("/api/auth/**"))

@@ -30,5 +30,11 @@ public class AuthController {
     public String showAdminPage() {
         return "admin";
     }
+
+    // Display the grades page
+    @GetMapping("/grades")
+    public String showGradesPage() {
+        return "grades";
+    }
     
 }

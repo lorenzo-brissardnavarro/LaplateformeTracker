@@ -52,29 +52,36 @@ document.addEventListener("DOMContentLoaded", async function(e) {
         inputEmail.innerText = student.email;
         tdEmail.appendChild(inputEmail);
 
+        const BtnNotes = document.createElement("button");
+        BtnNotes.textContent = "Afficher les notes";
+        BtnNotes.addEventListener("click", function(e) {
+            e.preventDefault();
+            window.location.href = `grades?studentId=${student.id}`;
+        });
+
         const BtnPut = document.createElement("button");
         BtnPut.textContent = "Modifier";
         BtnPut.addEventListener("click", async function(e) {
             e.preventDefault();
             const data = {first_name: inputPrenom.value.trim(), last_name: inputNom.value.trim(), age: Number(inputAge.value), email: inputEmail.value.trim()};
             try {
-              const response = await fetch(`/api/students/update/${student.id}`, {
-                method: "PUT",
-                headers: {
-                    "Content-Type": "application/json",
-                    [header]: token
-                },
-                body: JSON.stringify(data)
-            });
-          
-            if (!response.ok) {
-                const error = await response.text();
-                alert(error);
+                const response = await fetch(`/api/students/update/${student.id}`, {
+                    method: "PUT",
+                    headers: {
+                        "Content-Type": "application/json",
+                        [header]: token
+                    },
+                    body: JSON.stringify(data)
+                });
+            
+                if (!response.ok) {
+                    const error = await response.text();
+                    alert(error);
+                }
+            } catch (error) {
+                console.error("Échec de la mise à jour :", error);
             }
-        } catch (error) {
-            console.error("Échec de la mise à jour :", error);
-        }
-    })
+        })
 
 
         const BtnDelete = document.createElement("button");
@@ -97,7 +104,7 @@ document.addEventListener("DOMContentLoaded", async function(e) {
             }
         });
 
-        tr.append(tdNom, tdPrenom, tdAge, tdEmail, BtnPut, BtnDelete);
+        tr.append(tdNom, tdPrenom, tdAge, tdEmail, BtnNotes, BtnPut, BtnDelete);
         tbody.appendChild(tr);
         document.getElementById("putForm").appendChild(tbody);
     });
