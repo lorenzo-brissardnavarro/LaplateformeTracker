@@ -1,7 +1,6 @@
 package com.example.demo.controller;
 
 import org.springframework.stereotype.Controller;
-import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 
 
@@ -11,13 +10,7 @@ public class AuthController {
     // Redirect the root URL to the registration page
     @GetMapping("/")
     public String home() {
-        return "redirect:/register";
-    }
-    
-    // Display the registration page
-    @GetMapping("/register")
-    public String showRegistrationPage(Model model) {
-        return "register";
+        return "redirect:/login";
     }
 
     // Display the login page

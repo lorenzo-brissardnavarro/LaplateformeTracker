@@ -15,6 +15,7 @@
 
     <button id="logoutButton">Se déconnecter</button>
 
+    <h2>Liste des étudiants</h2>
     <table id="tab">
         <thead>
             <tr>
@@ -25,7 +26,18 @@
         <tbody id="textTab"></tbody>
     </table>
 
+    <h2>Ajouter un étudiant</h2>
+    <form id="registerForm">
+        <input type="text" id="firstname" placeholder="Prénom" required>
+        <input type="text" id="lastname" placeholder="Nom" required>
+        <input type="number" id="age" placeholder="Âge" required>
+        <input type="email" id="email" placeholder="Email" required>
+        <input type="password" id="password" placeholder="Mot de passe" required>
+        <button type="submit">Ajouter</button>
+    </form>
+
     <script th:src="@{/js/getAll.js}" defer></script>
+    <script th:src="@{/js/add.js}" defer></script>
     <script th:src="@{/js/logout.js}" defer></script>
 </body>
 </html>

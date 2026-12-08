@@ -19,31 +19,20 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
 
-import com.example.demo.dto.StudentDTO;
 import com.example.demo.dto.StudentLoginDTO;
 import com.example.demo.dto.StudentResponseDTO;
-import com.example.demo.service.AuthService;
 
 @RestController
 @RequestMapping("api/auth")
 public class AuthControllerRest {
     
-    private final AuthService authService;
     private final AuthenticationManager authenticationManager;
     private final SecurityContextRepository securityContextRepository = new HttpSessionSecurityContextRepository();
     
-    public AuthControllerRest(AuthService authService, AuthenticationManager authenticationManager) {
-        this.authService = authService;
+    public AuthControllerRest(AuthenticationManager authenticationManager) {
         this.authenticationManager = authenticationManager;
     }
 
-    @PostMapping("/register")
-    public String registerStudent(@Valid @RequestBody StudentDTO studentDTO) {
-        authService.registerStudent(studentDTO);
-        return "Inscription réussie !";
-    }
-
-    
     @PostMapping("/login")
     public ResponseEntity<StudentResponseDTO> loginStudent(@Valid @RequestBody StudentLoginDTO studentLoginDTO, StudentResponseDTO studentResponseDTO, HttpServletRequest request, HttpServletResponse response) {
         try {
