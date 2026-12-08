@@ -4,10 +4,16 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import com.example.demo.service.GradeService;
+
+import jakarta.validation.Valid;
+
 import org.springframework.web.bind.annotation.GetMapping;
 
 import com.example.demo.model.Grade;
 import java.util.List;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import com.example.demo.dto.GradeDTO;
 
 
 @RestController
@@ -24,5 +30,12 @@ public class GradeControllerRest {
     public List<Grade> getGradesByStudentId(@PathVariable Long id) {
         return gradeService.getGradesByStudentId(id);
     }
+
+    @PostMapping("/add")
+    public String addGrade(@Valid @RequestBody GradeDTO gradeDTO) {
+        gradeService.addGrade(gradeDTO);
+        return "Note ajoutée avec succès !";
+    }
+    
     
 }
