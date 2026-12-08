@@ -21,11 +21,15 @@ formLogin.addEventListener("submit", async function(e) {
         body: JSON.stringify(data)
         });
 
+        const jsonResponse = await response.json();
         if (response.ok) {
-            window.location.href = "/intranet";
+            if (jsonResponse.role === "ROLE_ADMIN") {
+                window.location.href = "/admin";
+            } else if (jsonResponse.role === "ROLE_STUDENT") {
+                window.location.href = "/intranet";
+            }
         } else {
-            const error = await response.text();
-            alert(error);
+            alert(jsonResponse.message);
         }
     } catch (error) {
         console.error(error);
