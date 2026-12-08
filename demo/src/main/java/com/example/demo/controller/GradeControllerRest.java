@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.PutMapping;
 import com.example.demo.model.Grade;
 import java.util.List;
 
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.RequestBody;
 import com.example.demo.dto.GradeDTO;
 import com.example.demo.dto.GradeUpdateDTO;
@@ -51,5 +52,8 @@ public class GradeControllerRest {
         gradeService.deleteById(id);
     }
     
-    
+    @GetMapping("/myGrades")
+    public List<Grade> getMyGrades(Authentication authentication) {
+        return gradeService.getGradesByStudentEmail(authentication.getName());
+    }
 }

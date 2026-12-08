@@ -46,4 +46,8 @@ public class GradeService {
     public void deleteById(Long id) {
         gradeRepository.deleteById(id);
     }
+
+    public List<Grade> getGradesByStudentEmail(String email) {
+        return gradeRepository.findByStudentEmail(email);
+    }
 }
