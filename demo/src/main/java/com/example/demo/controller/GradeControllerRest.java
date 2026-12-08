@@ -7,6 +7,7 @@ import com.example.demo.service.GradeService;
 
 import jakarta.validation.Valid;
 
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -43,6 +44,11 @@ public class GradeControllerRest {
     @PutMapping("/update/{id}")
     public void putGrade(@PathVariable Long id, @Valid @RequestBody GradeUpdateDTO gradeUpdateDTO) {
         gradeService.updateGrade(id, gradeUpdateDTO);
+    }
+
+    @DeleteMapping("/delete/{id}")
+    public void deleteGrade(@PathVariable Long id) {
+        gradeService.deleteById(id);
     }
     
     

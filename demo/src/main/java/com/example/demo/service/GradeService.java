@@ -42,4 +42,8 @@ public class GradeService {
             gradeRepository.save(grade);
         }
     }
+
+    public void deleteById(Long id) {
+        gradeRepository.deleteById(id);
+    }
 }
