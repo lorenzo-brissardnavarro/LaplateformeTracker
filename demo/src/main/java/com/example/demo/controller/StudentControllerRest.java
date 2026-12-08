@@ -4,7 +4,9 @@ import java.util.List;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import com.example.demo.service.StudentService;
+import com.example.demo.dto.StudentConnectedDTO;
 
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -28,6 +30,11 @@ public class StudentControllerRest {
     @DeleteMapping("/delete/{id}")
     public void deleteStudent(@PathVariable Long id) {
         studentService.deleteById(id);
+    }
+
+    @GetMapping("/me")
+    public StudentConnectedDTO getConnectedStudent(Authentication authentication) {
+        return studentService.getConnectedStudent(authentication.getName());
     }
 
 }
