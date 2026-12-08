@@ -16,6 +16,8 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.PutMapping;
+
 
 
 @RestController
@@ -47,6 +49,11 @@ public class StudentControllerRest {
     public String addStudent(@Valid @RequestBody StudentDTO studentDTO) {
         studentService.addStudent(studentDTO);
         return "Étudiant ajouté avec succès !";
+    }
+
+    @PutMapping("/update/{id}")
+    public void putStudent(@PathVariable Long id, @Valid @RequestBody StudentConnectedDTO studentConnectedDTO) {
+        studentService.updateStudent(id, studentConnectedDTO);
     }
 
 }

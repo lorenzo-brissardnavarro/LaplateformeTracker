@@ -48,4 +48,16 @@ public class StudentService {
         return studentRepository.save(student);
     }
 
+    public Student updateStudent(Long id, StudentConnectedDTO studentConnectedDTO ) {
+        Student student = studentRepository.findById(id).orElse(null);
+        if (student != null) {
+            student.setFirst_name(studentConnectedDTO.getFirst_name());
+            student.setLast_name(studentConnectedDTO.getLast_name());
+            student.setAge(studentConnectedDTO.getAge());
+            student.setEmail(studentConnectedDTO.getEmail());
+            return studentRepository.save(student);
+        }
+        return null;
+    }
+
 }

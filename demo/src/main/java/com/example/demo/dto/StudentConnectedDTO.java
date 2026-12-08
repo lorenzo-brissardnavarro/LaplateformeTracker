@@ -1,12 +1,26 @@
 package com.example.demo.dto;
 
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+
 public class StudentConnectedDTO {
+
+    @NotBlank(message = "Le prénom est obligatoire")
     private String first_name;
 
+    @NotBlank(message = "Le nom est obligatoire")
     private String last_name;
 
+    @Min(value = 15, message = "L'âge minimum est de 15 ans")
+    @Max(value = 50, message = "L'âge maximum est de 50 ans")
+    @NotNull(message = "Vous devez renseigner votre âge")
     private Integer age;
 
+    @NotBlank(message = "L'email est obligatoire")
+    @Email(message = "Adresse mail invalide")
     private String email;
 
     // Empty constructor
