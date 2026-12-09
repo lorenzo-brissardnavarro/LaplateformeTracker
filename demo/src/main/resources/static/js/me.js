@@ -1,16 +1,58 @@
 document.addEventListener("DOMContentLoaded", async function(e) {
     try {
-        const response = await fetch("/api/students/me", {
-            method: "GET",
-            headers: {
-                "Content-Type": "application/json"
-            }
-        });
-        const student = await response.json();
+        const [responseStudent, responseGrades] = await Promise.all([
+            fetch("/api/students/me", {
+                method: "GET",
+                headers: {
+                    "Content-Type": "application/json"
+                }
+            }),
+            fetch("/api/grades/myGrades", {
+                method: "GET",
+                headers: {
+                    "Content-Type": "application/json"
+                }
+            })
+        ]);
+
+        const student = await responseStudent.json();
+        const grades = await responseGrades.json();
+
         document.getElementById("firstName").textContent = student.first_name;
         document.getElementById("lastName").textContent = student.last_name;
         document.getElementById("email").textContent = student.email;
         document.getElementById("age").textContent = student.age;
+        
+        const container = document.getElementById("textTab");
+        if(grades.length === 0) {
+            const text = document.createElement("p");
+            text.textContent = "Aucune note disponible.";
+            container.appendChild(text);
+        } else {
+            const table = document.createElement("table");
+            const thead = document.createElement("thead");
+            const headerRow = document.createElement("tr");
+            const subjectHeader = document.createElement("th");
+            subjectHeader.textContent = "Matière";
+            const valueHeader = document.createElement("th");
+            valueHeader.textContent = "Note";
+            headerRow.appendChild(subjectHeader);
+            headerRow.appendChild(valueHeader);
+            thead.appendChild(headerRow);
+            table.appendChild(thead);
+            container.appendChild(table);
+
+            grades.forEach((grade) => {
+                const tr = document.createElement("tr");
+                const subjectCell = document.createElement("td");
+                subjectCell.textContent = grade.subject;
+                const valueCell = document.createElement("td");
+                valueCell.textContent = grade.value;
+                tr.appendChild(subjectCell);
+                tr.appendChild(valueCell);
+                table.appendChild(tr);
+            });
+        }
     } catch (error) {
         console.error("Erreur lors de la récupération des informations du student connecté:", error);
     }

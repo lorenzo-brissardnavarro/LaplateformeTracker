@@ -61,6 +61,13 @@ public class Grade {
         this.value = value;
     }
 
+    public Student getStudent() {
+        return student;
+    }
+
+    public void setStudent(Student student) {
+        this.student = student;
+    }
 
 
 }

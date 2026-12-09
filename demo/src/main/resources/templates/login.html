@@ -2,16 +2,22 @@
 <html xmlns:th="http://thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Page de Connexion</title>
+    <title>Intranaze - Connexion</title>
 </head>
 <body>
+
+    <div th:replace="~{fragments/header :: Header}"></div>
     
-    <h1>Connexion</h1>
-    <form id="loginForm" method="post">
-        <input type="email" id="email" placeholder="Email" required>
-        <input type="password" id="password" placeholder="Mot de passe" required>
-        <button type="submit">Se connecter</button>
-    </form>
+    <main>
+        <h1>Connexion</h1>
+        <form id="loginForm" method="post">
+            <input type="email" id="email" placeholder="Email" required>
+            <input type="password" id="password" placeholder="Mot de passe" required>
+            <button type="submit">Se connecter</button>
+        </form>
+    </main>
+
+    <div th:replace="~{fragments/footer :: Footer}"></div>
 
 <script th:src="@{/js/login.js}" defer></script>
 
