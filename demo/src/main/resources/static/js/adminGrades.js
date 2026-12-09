@@ -72,11 +72,38 @@ document.addEventListener("DOMContentLoaded", async function(e) {
         const inputValue = document.createElement("input");
         inputValue.type = "number";
         inputValue.name = "value";
+        inputValue.step = "0.25";
+        inputValue.min = "0";
+        inputValue.max = "20";
         inputValue.value = grade.value;
         inputValue.innerText = grade.value;
         tdValue.appendChild(inputValue);
 
-        tr.append(tdSubject, tdValue);
+        const BtnPut = document.createElement("button");
+        BtnPut.textContent = "Modifier";
+        BtnPut.addEventListener("click", async function(e) {
+            e.preventDefault();
+            const data = {subject: inputSubject.value.trim(), value: parseFloat(inputValue.value), student_id: Number(studentId)};
+            try {
+                const response = await fetch(`/api/grades/update/${grade.id}`, {
+                    method: "PUT",
+                    headers: {
+                        "Content-Type": "application/json",
+                        [header]: token
+                    },
+                    body: JSON.stringify(data)
+                });
+            
+                if (!response.ok) {
+                    const error = await response.text();
+                    alert(error);
+                }
+            } catch (error) {
+                console.error("Échec de la mise à jour :", error);
+            }
+        })
+
+        tr.append(tdSubject, tdValue, BtnPut);
         tbody.appendChild(tr);
         document.getElementById("putForm").appendChild(tbody);
     });
