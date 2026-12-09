@@ -55,80 +55,86 @@ document.addEventListener("DOMContentLoaded", async function(e) {
     }
     const data = await response.json();
 
-    const tbody = document.getElementById("textTab");
+    if (data.length === 0) {
+        const text = document.createElement("p");
+        text.textContent = "Aucune note disponible.";
+        document.getElementById("putForm").replaceWith(text);
+    } else {
 
-    data.forEach((grade) => {
-        const tr = document.createElement("tr");
+        const tbody = document.getElementById("textTab");
 
-        const tdSubject = document.createElement("td");
-        const inputSubject = document.createElement("input");
-        inputSubject.type = "text";
-        inputSubject.name = "subject";
-        inputSubject.value = grade.subject;
-        inputSubject.innerText = grade.subject;
-        tdSubject.appendChild(inputSubject);
+        data.forEach((grade) => {
+            const tr = document.createElement("tr");
 
-        const tdValue = document.createElement("td");
-        const inputValue = document.createElement("input");
-        inputValue.type = "number";
-        inputValue.name = "value";
-        inputValue.step = "0.25";
-        inputValue.min = "0";
-        inputValue.max = "20";
-        inputValue.value = grade.value;
-        inputValue.innerText = grade.value;
-        tdValue.appendChild(inputValue);
+            const tdSubject = document.createElement("td");
+            const inputSubject = document.createElement("input");
+            inputSubject.type = "text";
+            inputSubject.name = "subject";
+            inputSubject.value = grade.subject;
+            inputSubject.innerText = grade.subject;
+            tdSubject.appendChild(inputSubject);
 
-        const BtnPut = document.createElement("button");
-        BtnPut.textContent = "Modifier";
-        BtnPut.addEventListener("click", async function(e) {
-            e.preventDefault();
-            const data = {subject: inputSubject.value.trim(), value: parseFloat(inputValue.value), student_id: Number(studentId)};
-            try {
-                const response = await fetch(`/api/grades/update/${grade.id}`, {
-                    method: "PUT",
-                    headers: {
-                        "Content-Type": "application/json",
-                        [header]: token
-                    },
-                    body: JSON.stringify(data)
-                });
-            
-                if (!response.ok) {
-                    const error = await response.text();
-                    alert(error);
-                }
-            } catch (error) {
-                console.error("Échec de la mise à jour :", error);
-            }
-        })
+            const tdValue = document.createElement("td");
+            const inputValue = document.createElement("input");
+            inputValue.type = "number";
+            inputValue.name = "value";
+            inputValue.step = "0.25";
+            inputValue.min = "0";
+            inputValue.max = "20";
+            inputValue.value = grade.value;
+            inputValue.innerText = grade.value;
+            tdValue.appendChild(inputValue);
 
-        const BtnDelete = document.createElement("button");
-        BtnDelete.textContent = "Supprimer";
-        BtnDelete.addEventListener("click", async function(e) {
-            e.preventDefault();
-            try {
-                const response = await fetch(`/api/grades/delete/${grade.id}`, {
-                    method: "DELETE",
-                    headers: {
-                        [header]: token
+            const BtnPut = document.createElement("button");
+            BtnPut.textContent = "Modifier";
+            BtnPut.addEventListener("click", async function(e) {
+                e.preventDefault();
+                const data = {subject: inputSubject.value.trim(), value: parseFloat(inputValue.value), student_id: Number(studentId)};
+                try {
+                    const response = await fetch(`/api/grades/update/${grade.id}`, {
+                        method: "PUT",
+                        headers: {
+                            "Content-Type": "application/json",
+                            [header]: token
+                        },
+                        body: JSON.stringify(data)
+                    });
+                
+                    if (!response.ok) {
+                        const error = await response.text();
+                        alert(error);
                     }
-                });
-                if (!response.ok) {
-                    const error = await response.text();
-                    alert(error);
+                } catch (error) {
+                    console.error("Échec de la mise à jour :", error);
                 }
-                tr.remove();
-            } catch (error) {
-                console.error("Échec de la suppression :", error);
-            }
+            })
+
+            const BtnDelete = document.createElement("button");
+            BtnDelete.textContent = "Supprimer";
+            BtnDelete.addEventListener("click", async function(e) {
+                e.preventDefault();
+                try {
+                    const response = await fetch(`/api/grades/delete/${grade.id}`, {
+                        method: "DELETE",
+                        headers: {
+                            [header]: token
+                        }
+                    });
+                    if (!response.ok) {
+                        const error = await response.text();
+                        alert(error);
+                    }
+                    tr.remove();
+                } catch (error) {
+                    console.error("Échec de la suppression :", error);
+                }
+            });
+
+            tr.append(tdSubject, tdValue, BtnPut, BtnDelete);
+            tbody.appendChild(tr);
         });
-
-        tr.append(tdSubject, tdValue, BtnPut, BtnDelete);
-        tbody.appendChild(tr);
-    });
-    document.getElementById("putForm").appendChild(tbody);
-
+        document.getElementById("putForm").appendChild(tbody);
+    }
   } catch (error) {
     console.error("Échec de la requête :", error);
   }
