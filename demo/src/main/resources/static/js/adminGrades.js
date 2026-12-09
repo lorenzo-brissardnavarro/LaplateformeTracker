@@ -38,3 +38,50 @@ addGradeForm.addEventListener("submit", async function(e) {
     }
 
 });
+
+
+
+document.addEventListener("DOMContentLoaded", async function(e) {
+  try {
+    const response = await fetch("/api/grades/" + studentId, {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+        [header]: token
+      }
+    });
+    if (!response.ok) {
+      throw new Error(`Erreur HTTP : ${response.status}`);
+    }
+    const data = await response.json();
+
+    const tbody = document.getElementById("textTab");
+
+    data.forEach((grade) => {
+        const tr = document.createElement("tr");
+
+        const tdSubject = document.createElement("td");
+        const inputSubject = document.createElement("input");
+        inputSubject.type = "text";
+        inputSubject.name = "subject";
+        inputSubject.value = grade.subject;
+        inputSubject.innerText = grade.subject;
+        tdSubject.appendChild(inputSubject);
+
+        const tdValue = document.createElement("td");
+        const inputValue = document.createElement("input");
+        inputValue.type = "number";
+        inputValue.name = "value";
+        inputValue.value = grade.value;
+        inputValue.innerText = grade.value;
+        tdValue.appendChild(inputValue);
+
+        tr.append(tdSubject, tdValue);
+        tbody.appendChild(tr);
+        document.getElementById("putForm").appendChild(tbody);
+    });
+
+  } catch (error) {
+    console.error("Échec de la requête :", error);
+  }
+});

@@ -11,7 +11,18 @@
     <div th:replace="~{fragments/header :: Header}"></div>
 
     <main>
-        <p>Page pour afficher les notes d'un étudiant.</p>
+        <h2>Liste des notes</h2>
+        <form id="putForm">
+            <table id="tab">
+                <thead>
+                    <tr>
+                    <th>Sujet</th>
+                    <th>Note</th>
+                    </tr>
+                </thead>
+                <tbody id="textTab"></tbody>
+            </table>
+        </form>
 
         <h2>Ajouter une note</h2>
         <form id="addGradeForm">
