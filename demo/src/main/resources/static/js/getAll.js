@@ -87,6 +87,7 @@ document.addEventListener("DOMContentLoaded", async function(e) {
         const BtnDelete = document.createElement("button");
         BtnDelete.textContent = "Supprimer";
         BtnDelete.addEventListener("click", async function(e) {
+            e.preventDefault();
             try {
                 const response = await fetch(`/api/students/delete/${student.id}`, {
                     method: "DELETE",

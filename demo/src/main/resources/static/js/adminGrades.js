@@ -103,10 +103,31 @@ document.addEventListener("DOMContentLoaded", async function(e) {
             }
         })
 
-        tr.append(tdSubject, tdValue, BtnPut);
+        const BtnDelete = document.createElement("button");
+        BtnDelete.textContent = "Supprimer";
+        BtnDelete.addEventListener("click", async function(e) {
+            e.preventDefault();
+            try {
+                const response = await fetch(`/api/grades/delete/${grade.id}`, {
+                    method: "DELETE",
+                    headers: {
+                        [header]: token
+                    }
+                });
+                if (!response.ok) {
+                    const error = await response.text();
+                    alert(error);
+                }
+                tr.remove();
+            } catch (error) {
+                console.error("Échec de la suppression :", error);
+            }
+        });
+
+        tr.append(tdSubject, tdValue, BtnPut, BtnDelete);
         tbody.appendChild(tr);
-        document.getElementById("putForm").appendChild(tbody);
     });
+    document.getElementById("putForm").appendChild(tbody);
 
   } catch (error) {
     console.error("Échec de la requête :", error);
