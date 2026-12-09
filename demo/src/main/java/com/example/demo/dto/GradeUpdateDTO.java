@@ -12,14 +12,14 @@ public class GradeUpdateDTO {
     @Min(value = 0, message = "La note minimum est de 0")
     @Max(value = 20, message = "La note maximum est de 20")
     @NotNull(message = "Vous devez renseigner votre note")
-    private Integer value;
+    private float value;
 
     // Empty constructor
     public GradeUpdateDTO() {
     }
 
     // Constructor with parameters
-    public GradeUpdateDTO(String subject, Integer value) {
+    public GradeUpdateDTO(String subject, float value) {
         this.subject = subject;
         this.value = value;
     }
@@ -33,11 +33,11 @@ public class GradeUpdateDTO {
         this.subject = subject;
     }
 
-    public Integer getValue() {
+    public float getValue() {
         return value;
     }
 
-    public void setValue(Integer value) {
+    public void setValue(float value) {
         this.value = value;
     }
 }

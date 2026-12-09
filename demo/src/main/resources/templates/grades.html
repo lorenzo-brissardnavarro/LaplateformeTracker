@@ -12,6 +12,13 @@
 
     <main>
         <p>Page pour afficher les notes d'un étudiant.</p>
+
+        <h2>Ajouter une note</h2>
+        <form id="addGradeForm">
+            <input type="text" id="subject" placeholder="Sujet" required>
+            <input type="number" id="value" placeholder="Note" min="0" max="20" step="0.25" required>
+            <button type="submit">Ajouter la note</button>
+        </form>
     </main>
 
     <div th:replace="~{fragments/footer :: Footer}"></div>

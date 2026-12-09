@@ -12,7 +12,7 @@ public class GradeDTO {
     @Min(value = 0, message = "La note minimum est de 0")
     @Max(value = 20, message = "La note maximum est de 20")
     @NotNull(message = "Vous devez renseigner votre note")
-    private Integer value;
+    private float value;
 
     @NotNull(message = "Vous devez renseigner l'ID de l'étudiant")
     private Long student_id;
@@ -22,10 +22,10 @@ public class GradeDTO {
     }
 
     // Constructor with parameters
-    public GradeDTO(String subject, Integer value, Long studentId) {
+    public GradeDTO(String subject, float value, Long student_id) {
         this.subject = subject;
         this.value = value;
-        this.student_id = studentId;
+        this.student_id = student_id;
     }
 
     public String getSubject() {
@@ -36,11 +36,11 @@ public class GradeDTO {
         this.subject = subject;
     }
 
-    public Integer getValue() {
+    public float getValue() {
         return value;
     }
 
-    public void setValue(Integer value) {
+    public void setValue(float value) {
         this.value = value;
     }
 
@@ -48,7 +48,7 @@ public class GradeDTO {
         return student_id;
     }
 
-    public void setStudentId(Long studentId) {
-        this.student_id = studentId;
+    public void setStudentId(Long student_id) {
+        this.student_id = student_id;
     }
 }
