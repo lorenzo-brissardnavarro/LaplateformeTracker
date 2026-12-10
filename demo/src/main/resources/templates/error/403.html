@@ -5,9 +5,16 @@
     <title>Intranaze - Accès refusé</title>
     <link th:href="@{/css/style.css}" rel="stylesheet" />
 </head>
-<body>
-    <h1>Accès refusé</h1>
-    <p>Désolé, vous ne disposez pas des autorisations nécessaires pour accéder à cette ressource.</p>
-    <a th:href="@{/intranet}">Retour à l'accueil</a>
+<body class="body">
+    <div class="panel">
+        <h1 class="panel-title">Accès refusé</h1>
+        <p><strong>Désolé, vous ne disposez pas des autorisations nécessaires pour accéder à cette ressource.</strong></p>
+        <a th:href="@{/admin}" sec:authorize="hasRole('ADMIN')">
+            <button class="btn btn-secondary">Retour à l'espace admin</button>
+        </a>
+        <a th:href="@{/intranet}" sec:authorize="hasRole('STUDENT')">
+            <button class="btn btn-secondary">Retour à l'accueil</button>
+        </a>
+    </div>
 </body>
 </html>

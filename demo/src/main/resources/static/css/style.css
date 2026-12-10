@@ -39,6 +39,11 @@ button {
     cursor: pointer;
 }
 
+.body {
+    justify-content: center;
+    text-align: center;
+}
+
 .site-header {
     width: 100%;
     height: 70px;
