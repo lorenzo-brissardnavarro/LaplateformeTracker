@@ -5,6 +5,8 @@ import com.example.demo.model.Student;
 import java.util.List;
 import com.example.demo.dto.StudentConnectedDTO;
 import com.example.demo.dto.StudentDTO;
+import com.example.demo.exception.StudentNotFoundException;
+
 import org.springframework.security.crypto.password.PasswordEncoder;
 
 @Service
@@ -22,18 +24,6 @@ public class StudentService {
         return studentRepository.findByRole("STUDENT");
     }
 
-    public void deleteById(Long id) {
-        studentRepository.deleteById(id);
-    }
-
-    public StudentConnectedDTO getConnectedStudent(String email) {
-        Student student = studentRepository.findByEmail(email);
-        if (student != null) {
-            return new StudentConnectedDTO(student.getFirst_name(), student.getLast_name(), student.getAge(), student.getEmail());
-        }
-        return null;
-    }
-
     // Method to register a new student
     public Student addStudent(StudentDTO studentDTO) {
         Student student = new Student();
@@ -49,15 +39,25 @@ public class StudentService {
     }
 
     public Student updateStudent(Long id, StudentConnectedDTO studentConnectedDTO ) {
-        Student student = studentRepository.findById(id).orElse(null);
-        if (student != null) {
-            student.setFirst_name(studentConnectedDTO.getFirst_name());
-            student.setLast_name(studentConnectedDTO.getLast_name());
-            student.setAge(studentConnectedDTO.getAge());
-            student.setEmail(studentConnectedDTO.getEmail());
-            return studentRepository.save(student);
+        Student student = studentRepository.findById(id).orElseThrow(() -> new StudentNotFoundException("Aucun étudiant avec l'id : " + id));
+        student.setFirst_name(studentConnectedDTO.getFirst_name());
+        student.setLast_name(studentConnectedDTO.getLast_name());
+        student.setAge(studentConnectedDTO.getAge());
+        student.setEmail(studentConnectedDTO.getEmail());
+        return studentRepository.save(student);
+    }
+
+    public void deleteById(Long id) {
+        Student student = studentRepository.findById(id).orElseThrow(() -> new StudentNotFoundException("Aucun étudiant avec l'id : " + id));
+        studentRepository.delete(student);
+    }
+
+    public StudentConnectedDTO getConnectedStudent(String email) {
+        Student student = studentRepository.findByEmail(email);
+        if (student == null) {
+            throw new StudentNotFoundException("Aucun étudiant avec l'email : " + email);
         }
-        return null;
+        return new StudentConnectedDTO(student.getFirst_name(), student.getLast_name(), student.getAge(), student.getEmail());
     }
 
 }
