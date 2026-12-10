@@ -5,35 +5,45 @@
     <title>Intranaze - Espace Administrateur</title>
     <meta name="_csrf" th:content="${_csrf.token}" />
     <meta name="_csrf_header" th:content="${_csrf.headerName}" />
+    <link rel="icon" type="image/png" th:href="@{/images/favicon.png}" />
+    <link th:href="@{/css/style.css}" rel="stylesheet" />
+    <script th:src="@{/js/adminGrades.js}" defer></script>
+    <script th:src="@{/js/errorMessage.js}" defer></script>
 </head>
 <body>
 
     <div th:replace="~{fragments/header :: Header}"></div>
 
     <main>
-        <h2>Liste des notes</h2>
-        <form id="putForm">
-            <table id="tab">
-                <thead>
-                    <tr>
-                    <th>Sujet</th>
-                    <th>Note</th>
-                    </tr>
-                </thead>
-                <tbody id="textTab"></tbody>
-            </table>
-        </form>
+        <a th:href="@{/admin}" class="btn btn-secondary">Retour à l'espace administrateur</a>
 
-        <h2>Ajouter une note</h2>
-        <form id="addGradeForm">
-            <input type="text" id="subject" placeholder="Sujet" required>
-            <input type="number" id="value" placeholder="Note" min="0" max="20" step="0.25" required>
-            <button type="submit">Ajouter la note</button>
-        </form>
+        <div class="panel">
+            <h1 class="panel-title">Liste des notes</h1>
+            <form id="putForm">
+                <table id="tab">
+                    <thead>
+                        <tr>
+                        <th>Sujet</th>
+                        <th>Note</th>
+                        <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="textTab"></tbody>
+                </table>
+            </form>
+        </div>
+
+        <div class="panel">
+            <h1 class="panel-title">Ajouter une note</h1>
+            <form id="addGradeForm">
+                <input type="text" id="subject" placeholder="Sujet" required>
+                <input type="number" id="value" placeholder="Note" min="0" max="20" step="0.25" required>
+                <button type="submit" class="btn btn-primary">Ajouter la note</button>
+            </form>
+        </div>
     </main>
 
     <div th:replace="~{fragments/footer :: Footer}"></div>
 
-    <script th:src="@{/js/adminGrades.js}" defer></script>
 </body>
 </html>

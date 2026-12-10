@@ -2,10 +2,13 @@
 <html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
     <meta charset="UTF-8">
-    <title>Intranaze - Erreur 503</title>
+    <title>Intranaze - Service indisponible</title>
+    <link th:href="@{/css/style.css}" rel="stylesheet" />
 </head>
-<body>
-    <h1>Erreur 503</h1>
-    <a th:href="@{/intranet}">Retour à l'accueil</a>
+<body class="body">
+    <div class="panel">
+        <h1 class="panel-title">Service indisponible</h1>
+        <p><strong>Notre service est momentanément indisponible. Merci de réessayer dans quelques instants.</strong></p>
+    </div>
 </body>
 </html>

@@ -28,10 +28,13 @@ addGradeForm.addEventListener("submit", async function(e) {
         });
 
         if (response.ok) {
-            window.location.href = "/grades?studentId=" + studentId;
+            showNotification(response, "green");
+            setTimeout(() => {
+                window.location.href = "/grades?studentId=" + studentId;
+            }, 2000);
         } else {
             const error = await response.text();
-            alert(error);
+            showNotification(error, "red");
         }
     } catch (error) {
         console.error(error);
@@ -85,8 +88,11 @@ document.addEventListener("DOMContentLoaded", async function(e) {
             inputValue.innerText = grade.value;
             tdValue.appendChild(inputValue);
 
+            const tdActions = document.createElement("td");
             const BtnPut = document.createElement("button");
             BtnPut.textContent = "Modifier";
+            BtnPut.classList.add("btn", "btn-secondary");
+            tdActions.appendChild(BtnPut);
             BtnPut.addEventListener("click", async function(e) {
                 e.preventDefault();
                 const data = {subject: inputSubject.value.trim(), value: parseFloat(inputValue.value), student_id: Number(studentId)};
@@ -102,15 +108,19 @@ document.addEventListener("DOMContentLoaded", async function(e) {
                 
                     if (!response.ok) {
                         const error = await response.text();
-                        alert(error);
+                        showNotification(error, "red");
+                    } else {
+                        showNotification(response, "green");
                     }
                 } catch (error) {
-                    console.error("Échec de la mise à jour :", error);
+                    showNotification("Echec de la mise à jour", "red");
                 }
             })
 
             const BtnDelete = document.createElement("button");
             BtnDelete.textContent = "Supprimer";
+            BtnDelete.classList.add("btn", "btn-danger");
+            tdActions.appendChild(BtnDelete);
             BtnDelete.addEventListener("click", async function(e) {
                 e.preventDefault();
                 try {
@@ -122,20 +132,27 @@ document.addEventListener("DOMContentLoaded", async function(e) {
                     });
                     if (!response.ok) {
                         const error = await response.text();
-                        alert(error);
+                        showNotification(error, "red");
+                    } else {
+                        showNotification(response, "green");
+                        tr.remove();
                     }
-                    tr.remove();
                 } catch (error) {
-                    console.error("Échec de la suppression :", error);
+                    showNotification("Echec de la suppression", "red");
                 }
             });
 
-            tr.append(tdSubject, tdValue, BtnPut, BtnDelete);
+            const div = document.createElement("div");
+            div.classList.add("btn-group");
+            div.appendChild(BtnPut);
+            div.appendChild(BtnDelete);
+            tdActions.appendChild(div);
+            tr.append(tdSubject, tdValue, tdActions);
             tbody.appendChild(tr);
         });
-        document.getElementById("putForm").appendChild(tbody);
+        document.getElementById("tab").appendChild(tbody);
     }
   } catch (error) {
-    console.error("Échec de la requête :", error);
+    showNotification("Echec de la requête", "red");
   }
 });

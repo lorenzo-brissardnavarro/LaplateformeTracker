@@ -1,6 +1,50 @@
 const token = document.querySelector('meta[name="_csrf"]')?.getAttribute('content');
 const header = document.querySelector('meta[name="_csrf_header"]')?.getAttribute('content');
 
+
+// Variables pour les champs du formulaire
+const formRegister = document.getElementById('registerForm');
+const firstnameInput = document.getElementById('firstname');
+const lastnameInput = document.getElementById('lastname');
+const ageInput = document.getElementById('age');
+const emailInput = document.getElementById('email');
+
+
+formRegister.addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    // Si les données sont correctes, on peut les stocker
+    const data = {first_name: firstnameInput.value.trim(), last_name: lastnameInput.value.trim(), age: Number(ageInput.value), email: emailInput.value.trim(), password: String(firstnameInput.value.trim().toLowerCase() + lastnameInput.value.trim().toLowerCase()) + "123"};
+    try {
+        // Appel API et envoi des données
+        const response = await fetch("/api/students/add", {
+        method: "POST",
+        credentials: 'same-origin',
+        headers: {
+            "Content-Type": "application/json",
+            [header]: token
+        },
+        body: JSON.stringify(data)
+        });
+
+        if (response.ok) {
+            showNotification(response, "green");
+            setTimeout(() => {
+                window.location.href = "/admin";
+            }, 2000);
+        } else {
+            const error = await response.text();
+            showNotification(error, "red");
+        }
+    } catch (error) {
+        showNotification(error, "red");
+    }
+
+});
+
+
+
+
 document.addEventListener("DOMContentLoaded", async function(e) {
   try {
     const response = await fetch("/api/students/all", {
@@ -52,15 +96,20 @@ document.addEventListener("DOMContentLoaded", async function(e) {
         inputEmail.innerText = student.email;
         tdEmail.appendChild(inputEmail);
 
+        const tdActions = document.createElement("td");
         const BtnNotes = document.createElement("button");
+        BtnNotes.classList.add("btn", "btn-primary");
         BtnNotes.textContent = "Afficher les notes";
+        tdActions.appendChild(BtnNotes);
         BtnNotes.addEventListener("click", function(e) {
             e.preventDefault();
             window.location.href = `grades?studentId=${student.id}`;
         });
 
         const BtnPut = document.createElement("button");
+        BtnPut.classList.add("btn", "btn-secondary");
         BtnPut.textContent = "Modifier";
+        tdActions.appendChild(BtnPut);
         BtnPut.addEventListener("click", async function(e) {
             e.preventDefault();
             const data = {first_name: inputPrenom.value.trim(), last_name: inputNom.value.trim(), age: Number(inputAge.value), email: inputEmail.value.trim()};
@@ -76,16 +125,20 @@ document.addEventListener("DOMContentLoaded", async function(e) {
             
                 if (!response.ok) {
                     const error = await response.text();
-                    alert(error);
+                    showNotification(error, "red");
+                } else {
+                    showNotification(response, "green");
                 }
             } catch (error) {
-                console.error("Échec de la mise à jour :", error);
+                showNotification("Echec de la mise à jour", "red");
             }
         })
 
 
         const BtnDelete = document.createElement("button");
         BtnDelete.textContent = "Supprimer";
+        BtnDelete.classList.add("btn", "btn-danger");
+        tdActions.appendChild(BtnDelete);
         BtnDelete.addEventListener("click", async function(e) {
             e.preventDefault();
             try {
@@ -97,21 +150,29 @@ document.addEventListener("DOMContentLoaded", async function(e) {
                 });
                 if (!response.ok) {
                     const error = await response.text();
-                    alert(error);
+                    showNotification(error, "red");
+                } else {
+                    showNotification(response, "green");
+                    tr.remove();
                 }
-                tr.remove();
             } catch (error) {
-                console.error("Échec de la suppression :", error);
+                showNotification("Echec de la suppression", "red");
             }
         });
 
-        tr.append(tdNom, tdPrenom, tdAge, tdEmail, BtnNotes, BtnPut, BtnDelete);
+        const div = document.createElement("div");
+        div.classList.add("btn-group");
+        div.appendChild(BtnNotes);
+        div.appendChild(BtnPut);
+        div.appendChild(BtnDelete);
+        tdActions.appendChild(div);
+        tr.append(tdNom, tdPrenom, tdAge, tdEmail, tdActions);
         tbody.appendChild(tr);
-        document.getElementById("putForm").appendChild(tbody);
+        document.getElementById("tab").appendChild(tbody);
     });
 
   } catch (error) {
-    console.error("Échec de la requête :", error);
+    showNotification("Echec de la requête", "red");
   }
 });
 

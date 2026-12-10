@@ -2,10 +2,16 @@
 <html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
     <meta charset="UTF-8">
-    <title>Intranaze - Erreur 401</title>
+    <title>Intranaze - Non authentifié</title>
+    <link th:href="@{/css/style.css}" rel="stylesheet" />
 </head>
-<body>
-    <h1>Erreur 401</h1>
-    <a th:href="@{/intranet}">Retour à l'accueil</a>
+<body class="body">
+    <div class="panel">
+        <h1 class="panel-title">Non authentifié</h1>
+        <p><strong>Vous devez vous connecter pour accéder à cette page.</strong></p>
+        <a th:href="@{/login}">
+            <button class="btn btn-secondary">Se connecter</button>
+        </a>
+    </div>
 </body>
 </html>

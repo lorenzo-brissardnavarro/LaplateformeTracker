@@ -2,10 +2,13 @@
 <html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
     <meta charset="UTF-8">
-    <title>Intranaze - Erreur 500</title>
+    <title>Intranaze - Erreur interne</title>
+    <link th:href="@{/css/style.css}" rel="stylesheet" />
 </head>
-<body>
-    <h1>Erreur 500</h1>
-    <a th:href="@{/intranet}">Retour à l'accueil</a>
+<body class="body">
+    <div class="panel">
+        <h1 class="panel-title">Erreur interne</h1>
+        <p><strong>Une erreur inattendue est survenue sur notre serveur. Nous mettons tout en œuvre pour rétablir la situation.</strong></p>
+    </div>
 </body>
 </html>
