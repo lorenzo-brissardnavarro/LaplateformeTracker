@@ -28,10 +28,13 @@ addGradeForm.addEventListener("submit", async function(e) {
         });
 
         if (response.ok) {
-            window.location.href = "/grades?studentId=" + studentId;
+            showNotification(response, "green");
+            setTimeout(() => {
+                window.location.href = "/grades?studentId=" + studentId;
+            }, 2000);
         } else {
             const error = await response.text();
-            alert(error);
+            showNotification(error, "red");
         }
     } catch (error) {
         console.error(error);
@@ -105,10 +108,12 @@ document.addEventListener("DOMContentLoaded", async function(e) {
                 
                     if (!response.ok) {
                         const error = await response.text();
-                        alert(error);
+                        showNotification(error, "red");
+                    } else {
+                        showNotification(response, "green");
                     }
                 } catch (error) {
-                    console.error("Échec de la mise à jour :", error);
+                    showNotification("Echec de la mise à jour", "red");
                 }
             })
 
@@ -127,11 +132,13 @@ document.addEventListener("DOMContentLoaded", async function(e) {
                     });
                     if (!response.ok) {
                         const error = await response.text();
-                        alert(error);
+                        showNotification(error, "red");
+                    } else {
+                        showNotification(response, "green");
+                        tr.remove();
                     }
-                    tr.remove();
                 } catch (error) {
-                    console.error("Échec de la suppression :", error);
+                    showNotification("Echec de la suppression", "red");
                 }
             });
 
@@ -146,6 +153,6 @@ document.addEventListener("DOMContentLoaded", async function(e) {
         document.getElementById("tab").appendChild(tbody);
     }
   } catch (error) {
-    console.error("Échec de la requête :", error);
+    showNotification("Echec de la requête", "red");
   }
 });

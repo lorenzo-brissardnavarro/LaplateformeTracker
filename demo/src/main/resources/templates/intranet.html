@@ -6,6 +6,9 @@
     <meta name="_csrf" th:content="${_csrf.token}" />
     <meta name="_csrf_header" th:content="${_csrf.headerName}" />
     <link th:href="@{/css/style.css}" rel="stylesheet" />
+    <script th:src="@{/js/me.js}" defer></script>
+    <script th:src="@{/js/logout.js}" defer></script>
+    <script th:src="@{/js/errorMessage.js}" defer></script>
 </head>
 <body>
 
@@ -33,7 +36,5 @@
 
     <div th:replace="~{fragments/footer :: Footer}"></div>
 
-    <script th:src="@{/js/me.js}" defer></script>
-    <script th:src="@{/js/logout.js}" defer></script>
 </body>
 </html>

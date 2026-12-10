@@ -43,13 +43,15 @@ public class GradeControllerRest {
     }
 
     @PutMapping("/update/{id}")
-    public void putGrade(@PathVariable Long id, @Valid @RequestBody GradeUpdateDTO gradeUpdateDTO) {
+    public String putGrade(@PathVariable Long id, @Valid @RequestBody GradeUpdateDTO gradeUpdateDTO) {
         gradeService.updateGrade(id, gradeUpdateDTO);
+        return "Note mise à jour avec succès";
     }
 
     @DeleteMapping("/delete/{id}")
-    public void deleteGrade(@PathVariable Long id) {
+    public String deleteGrade(@PathVariable Long id) {
         gradeService.deleteById(id);
+        return "Note supprimé avec succès";
     }
     
     @GetMapping("/myGrades")

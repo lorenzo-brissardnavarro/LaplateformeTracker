@@ -36,8 +36,9 @@ public class StudentControllerRest {
     }
 
     @DeleteMapping("/delete/{id}")
-    public void deleteStudent(@PathVariable Long id) {
+    public String deleteStudent(@PathVariable Long id) {
         studentService.deleteById(id);
+        return "Étudiant supprimé avec succès";
     }
 
     @GetMapping("/me")
@@ -48,12 +49,13 @@ public class StudentControllerRest {
     @PostMapping("/add")
     public String addStudent(@Valid @RequestBody StudentDTO studentDTO) {
         studentService.addStudent(studentDTO);
-        return "Étudiant ajouté avec succès !";
+        return "Étudiant ajouté avec succès";
     }
 
     @PutMapping("/update/{id}")
-    public void putStudent(@PathVariable Long id, @Valid @RequestBody StudentConnectedDTO studentConnectedDTO) {
+    public String putStudent(@PathVariable Long id, @Valid @RequestBody StudentConnectedDTO studentConnectedDTO) {
         studentService.updateStudent(id, studentConnectedDTO);
+        return "Informations mises à jour";
     }
 
 }

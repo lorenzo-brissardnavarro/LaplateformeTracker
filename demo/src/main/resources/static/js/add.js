@@ -24,13 +24,16 @@ formRegister.addEventListener("submit", async function(e) {
         });
 
         if (response.ok) {
-            window.location.href = "/admin";
+            showNotification(response, "green");
+            setTimeout(() => {
+                window.location.href = "/admin";
+            }, 2000);
         } else {
             const error = await response.text();
-            alert(error);
+            showNotification(error, "red");
         }
     } catch (error) {
-        console.error(error);
+        showNotification(error, "red");
     }
 
 });
