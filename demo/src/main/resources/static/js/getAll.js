@@ -52,15 +52,20 @@ document.addEventListener("DOMContentLoaded", async function(e) {
         inputEmail.innerText = student.email;
         tdEmail.appendChild(inputEmail);
 
+        const tdActions = document.createElement("td");
         const BtnNotes = document.createElement("button");
+        BtnNotes.classList.add("btn", "btn-primary");
         BtnNotes.textContent = "Afficher les notes";
+        tdActions.appendChild(BtnNotes);
         BtnNotes.addEventListener("click", function(e) {
             e.preventDefault();
             window.location.href = `grades?studentId=${student.id}`;
         });
 
         const BtnPut = document.createElement("button");
+        BtnPut.classList.add("btn", "btn-secondary");
         BtnPut.textContent = "Modifier";
+        tdActions.appendChild(BtnPut);
         BtnPut.addEventListener("click", async function(e) {
             e.preventDefault();
             const data = {first_name: inputPrenom.value.trim(), last_name: inputNom.value.trim(), age: Number(inputAge.value), email: inputEmail.value.trim()};
@@ -86,6 +91,8 @@ document.addEventListener("DOMContentLoaded", async function(e) {
 
         const BtnDelete = document.createElement("button");
         BtnDelete.textContent = "Supprimer";
+        BtnDelete.classList.add("btn", "btn-danger");
+        tdActions.appendChild(BtnDelete);
         BtnDelete.addEventListener("click", async function(e) {
             e.preventDefault();
             try {
@@ -105,9 +112,15 @@ document.addEventListener("DOMContentLoaded", async function(e) {
             }
         });
 
-        tr.append(tdNom, tdPrenom, tdAge, tdEmail, BtnNotes, BtnPut, BtnDelete);
+        const div = document.createElement("div");
+        div.classList.add("btn-group");
+        div.appendChild(BtnNotes);
+        div.appendChild(BtnPut);
+        div.appendChild(BtnDelete);
+        tdActions.appendChild(div);
+        tr.append(tdNom, tdPrenom, tdAge, tdEmail, tdActions);
         tbody.appendChild(tr);
-        document.getElementById("putForm").appendChild(tbody);
+        document.getElementById("tab").appendChild(tbody);
     });
 
   } catch (error) {

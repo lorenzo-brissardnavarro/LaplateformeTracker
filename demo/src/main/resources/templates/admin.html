@@ -5,47 +5,48 @@
     <title>Intranaze - Espace Administrateur</title>
     <meta name="_csrf" th:content="${_csrf.token}" />
     <meta name="_csrf_header" th:content="${_csrf.headerName}" />
+    <link th:href="@{/css/style.css}" rel="stylesheet" />
 </head>
 <body>
 
     <div th:replace="~{fragments/header :: Header}"></div>
 
     <main>
-        <div sec:authorize="isAuthenticated()">
-            <h1>Admin</h1>
+        <div sec:authorize="isAuthenticated()" class="panel">
+            <h1 class="panel-title">Admin</h1>
             <h2>Bienvenue sur votre espace administratif</h2>
-            <p>Bonjour <span sec:authentication="name">Username</span></p>
+            <button id="logoutButton" class="btn btn-danger">Se déconnecter</button>
         </div>
 
-        <button id="logoutButton">Se déconnecter</button>
+        <div class="panel">
+            <h1 class="panel-title">Liste des étudiants</h1>
+            <form id="putForm">
+                <table id="tab">
+                    <thead>
+                        <tr>
+                        <th>Nom</th>
+                        <th>Prénom</th>
+                        <th>Âge</th>
+                        <th>Email</th>
+                        <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="textTab"></tbody>
+                </table>
+            </form>
+        </div>
 
-        <h2>Liste des étudiants</h2>
-        <form id="putForm">
-            <table id="tab">
-                <thead>
-                    <tr>
-                    <th>Nom</th>
-                    <th>Prénom</th>
-                    <th>Âge</th>
-                    <th>Email</th>
-                    <th>Notes</th>
-                    <th>Modifier</th>
-                    <th>Supprimer</th>
-                    </tr>
-                </thead>
-                <tbody id="textTab"></tbody>
-            </table>
-        </form>
+        <div class="panel">
+            <h1 class="panel-title">Ajouter un étudiant</h1>
+            <form id="registerForm">
+                <input type="text" id="firstname" placeholder="Prénom" required>
+                <input type="text" id="lastname" placeholder="Nom" required>
+                <input type="number" id="age" placeholder="Âge" required>
+                <input type="email" id="email" placeholder="Email" required>
+                <button type="submit" class="btn btn-primary">Ajouter</button>
+            </form>
+        </div>
         
-
-        <h2>Ajouter un étudiant</h2>
-        <form id="registerForm">
-            <input type="text" id="firstname" placeholder="Prénom" required>
-            <input type="text" id="lastname" placeholder="Nom" required>
-            <input type="number" id="age" placeholder="Âge" required>
-            <input type="email" id="email" placeholder="Email" required>
-            <button type="submit">Ajouter</button>
-        </form>
     </main>
 
     <div th:replace="~{fragments/footer :: Footer}"></div>

@@ -85,8 +85,11 @@ document.addEventListener("DOMContentLoaded", async function(e) {
             inputValue.innerText = grade.value;
             tdValue.appendChild(inputValue);
 
+            const tdActions = document.createElement("td");
             const BtnPut = document.createElement("button");
             BtnPut.textContent = "Modifier";
+            BtnPut.classList.add("btn", "btn-secondary");
+            tdActions.appendChild(BtnPut);
             BtnPut.addEventListener("click", async function(e) {
                 e.preventDefault();
                 const data = {subject: inputSubject.value.trim(), value: parseFloat(inputValue.value), student_id: Number(studentId)};
@@ -111,6 +114,8 @@ document.addEventListener("DOMContentLoaded", async function(e) {
 
             const BtnDelete = document.createElement("button");
             BtnDelete.textContent = "Supprimer";
+            BtnDelete.classList.add("btn", "btn-danger");
+            tdActions.appendChild(BtnDelete);
             BtnDelete.addEventListener("click", async function(e) {
                 e.preventDefault();
                 try {
@@ -130,10 +135,15 @@ document.addEventListener("DOMContentLoaded", async function(e) {
                 }
             });
 
-            tr.append(tdSubject, tdValue, BtnPut, BtnDelete);
+            const div = document.createElement("div");
+            div.classList.add("btn-group");
+            div.appendChild(BtnPut);
+            div.appendChild(BtnDelete);
+            tdActions.appendChild(div);
+            tr.append(tdSubject, tdValue, tdActions);
             tbody.appendChild(tr);
         });
-        document.getElementById("putForm").appendChild(tbody);
+        document.getElementById("tab").appendChild(tbody);
     }
   } catch (error) {
     console.error("Échec de la requête :", error);

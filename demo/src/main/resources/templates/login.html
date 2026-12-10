@@ -3,18 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <title>Intranaze - Connexion</title>
+    <link th:href="@{/css/style.css}" rel="stylesheet" />
 </head>
 <body>
 
     <div th:replace="~{fragments/header :: Header}"></div>
     
     <main>
-        <h1>Connexion</h1>
-        <form id="loginForm" method="post">
-            <input type="email" id="email" placeholder="Email" required>
-            <input type="password" id="password" placeholder="Mot de passe" required>
-            <button type="submit">Se connecter</button>
-        </form>
+        <section class="panel">
+            <h1 class="panel-title">Connexion</h1>
+            <form id="loginForm" method="post">
+                <input type="email" id="email" placeholder="Email" required>
+                <input type="password" id="password" placeholder="Mot de passe" required>
+                <button type="submit" class="btn btn-primary">Se connecter</button>
+            </form>
+        </section>
     </main>
 
     <div th:replace="~{fragments/footer :: Footer}"></div>

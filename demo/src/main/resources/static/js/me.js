@@ -18,10 +18,13 @@ document.addEventListener("DOMContentLoaded", async function(e) {
         const student = await responseStudent.json();
         const grades = await responseGrades.json();
 
+        document.getElementById("userName").textContent = "Bonjour, " + student.first_name + " " + student.last_name;
+        document.getElementById("userAvatar").textContent = student.first_name.charAt(0);
+
         document.getElementById("firstName").textContent = student.first_name;
         document.getElementById("lastName").textContent = student.last_name;
         document.getElementById("email").textContent = student.email;
-        document.getElementById("age").textContent = student.age;
+        document.getElementById("age").textContent = student.age + " ans";
         
         const container = document.getElementById("textTab");
         if(grades.length === 0) {
