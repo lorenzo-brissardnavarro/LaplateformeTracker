@@ -50,7 +50,7 @@ document.addEventListener("DOMContentLoaded", async function(e) {
                 const subjectCell = document.createElement("td");
                 subjectCell.textContent = grade.subject;
                 const valueCell = document.createElement("td");
-                valueCell.textContent = grade.value;
+                valueCell.textContent = grade.value + " / 20";
                 tr.appendChild(subjectCell);
                 tr.appendChild(valueCell);
                 table.appendChild(tr);

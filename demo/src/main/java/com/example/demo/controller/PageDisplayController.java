@@ -5,7 +5,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 
 
 @Controller
-public class AuthController {
+public class PageDisplayController {
 
     // Redirect the root URL to the registration page
     @GetMapping("/")

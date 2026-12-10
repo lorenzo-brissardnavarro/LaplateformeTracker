@@ -35,17 +35,6 @@ public class StudentControllerRest {
         return studentService.getAllStudents();
     }
 
-    @DeleteMapping("/delete/{id}")
-    public String deleteStudent(@PathVariable Long id) {
-        studentService.deleteById(id);
-        return "Étudiant supprimé avec succès";
-    }
-
-    @GetMapping("/me")
-    public StudentConnectedDTO getConnectedStudent(Authentication authentication) {
-        return studentService.getConnectedStudent(authentication.getName());
-    }
-
     @PostMapping("/add")
     public String addStudent(@Valid @RequestBody StudentDTO studentDTO) {
         studentService.addStudent(studentDTO);
@@ -56,6 +45,17 @@ public class StudentControllerRest {
     public String putStudent(@PathVariable Long id, @Valid @RequestBody StudentConnectedDTO studentConnectedDTO) {
         studentService.updateStudent(id, studentConnectedDTO);
         return "Informations mises à jour";
+    }
+
+    @DeleteMapping("/delete/{id}")
+    public String deleteStudent(@PathVariable Long id) {
+        studentService.deleteById(id);
+        return "Étudiant supprimé avec succès";
+    }
+
+    @GetMapping("/me")
+    public StudentConnectedDTO getConnectedStudent(Authentication authentication) {
+        return studentService.getConnectedStudent(authentication.getName());
     }
 
 }
