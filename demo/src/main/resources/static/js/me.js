@@ -1,6 +1,6 @@
 document.addEventListener("DOMContentLoaded", async function(e) {
     try {
-        const [responseStudent, responseGrades] = await Promise.all([
+        const [responseStudent, responseGrades, responseAVG] = await Promise.all([
             fetch("/api/students/me", {
                 method: "GET",
                 headers: {
@@ -12,11 +12,18 @@ document.addEventListener("DOMContentLoaded", async function(e) {
                 headers: {
                     "Content-Type": "application/json"
                 }
+            }),
+            fetch("/api/grades/myAvg", {
+                method: "GET",
+                headers: {
+                    "Content-Type": "application/json"
+                }
             })
         ]);
 
         const student = await responseStudent.json();
         const grades = await responseGrades.json();
+        const avg = await responseAVG.json();
 
         document.getElementById("userName").textContent = "Bonjour, " + student.first_name + " " + student.last_name;
         document.getElementById("userAvatar").textContent = student.first_name.charAt(0);
@@ -25,6 +32,13 @@ document.addEventListener("DOMContentLoaded", async function(e) {
         document.getElementById("lastName").textContent = student.last_name;
         document.getElementById("email").textContent = student.email;
         document.getElementById("age").textContent = student.age + " ans";
+
+        if(avg !== 0.0) {
+            const avgText = document.createElement("p");
+            avgText.textContent = "Moyenne générale de " + avg + " / 20";
+            avgText.classList.add("grade");
+            document.getElementById("textTab").after(avgText);
+        }
         
         const container = document.getElementById("textTab");
         if(grades.length === 0) {

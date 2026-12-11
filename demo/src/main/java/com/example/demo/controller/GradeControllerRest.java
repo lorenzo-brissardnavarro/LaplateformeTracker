@@ -63,5 +63,10 @@ public class GradeControllerRest {
     public Double findAverageByStudentId(@PathVariable Long id) {
         return gradeService.findAverageByStudentId(id);
     }
+
+    @GetMapping("/myAvg")
+    public Double getMyAvg(Authentication authentication) {
+        return gradeService.getMyAvg(authentication.getName());
+    }
     
 }
