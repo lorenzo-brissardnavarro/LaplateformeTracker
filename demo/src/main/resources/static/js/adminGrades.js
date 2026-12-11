@@ -27,17 +27,18 @@ addGradeForm.addEventListener("submit", async function(e) {
         body: JSON.stringify(data)
         });
 
+        const result = await response.text();
         if (response.ok) {
-            showNotification(response, "green");
+            showNotification(result, "green");
             setTimeout(() => {
                 window.location.href = "/grades?studentId=" + studentId;
             }, 2000);
         } else {
-            const error = await response.text();
-            showNotification(error, "red");
+            const error = await JSON.parse(result);
+            showNotification(error.message, "red");
         }
     } catch (error) {
-        console.error(error);
+        showNotification("Une erreur est survenue lors de la création", "red");
     }
 
 });
@@ -106,11 +107,12 @@ document.addEventListener("DOMContentLoaded", async function(e) {
                         body: JSON.stringify(data)
                     });
                 
+                    const result = await response.text();
                     if (!response.ok) {
-                        const error = await response.text();
-                        showNotification(error, "red");
+                        const error = await JSON.parse(result);
+                        showNotification(error.message, "red");
                     } else {
-                        showNotification(response, "green");
+                        showNotification(result, "green");
                     }
                 } catch (error) {
                     showNotification("Echec de la mise à jour", "red");
@@ -130,11 +132,13 @@ document.addEventListener("DOMContentLoaded", async function(e) {
                             [header]: token
                         }
                     });
+
+                    const result = await response.text();
                     if (!response.ok) {
-                        const error = await response.text();
-                        showNotification(error, "red");
+                        const error = await JSON.parse(result);
+                        showNotification(error.message, "red");
                     } else {
-                        showNotification(response, "green");
+                        showNotification(result, "green");
                         tr.remove();
                     }
                 } catch (error) {
