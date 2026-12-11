@@ -18,6 +18,8 @@ import jakarta.validation.Valid;
 import com.example.demo.dto.StudentConnectedDTO;
 import com.example.demo.dto.StudentDTO;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -80,6 +82,11 @@ public class StudentControllerRest {
         response.setContentType("application/pdf");
         response.setHeader("Content-Disposition", "attachment; filename=bulletin.pdf");
         pdfService.studentReport(response, student, grades, average);
+    }
+
+    @GetMapping("/all-pagination")
+    public Page<Student> getAllStudents(Pageable pageable) {
+        return studentService.getAllStudents(pageable);
     }
 
 }
