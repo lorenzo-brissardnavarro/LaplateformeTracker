@@ -24,7 +24,7 @@ public class SecurityConfig {
                 .requestMatchers("/", "/login").permitAll()
                 .requestMatchers("/api/auth/login").permitAll()
                 .requestMatchers("/js/**", "/css/**", "/images/**").permitAll()
-                .requestMatchers("/intranet", "/api/students/me", "/api/grades/myGrades", "/api/grades/myAvg").hasRole("STUDENT")
+                .requestMatchers("/intranet", "/api/students/me", "/api/grades/myGrades", "/api/grades/myAvg", "/api/students/pdf").hasRole("STUDENT")
                 .requestMatchers("/admin", "/grades", "/api/students/**", "/api/grades/**").hasRole("ADMIN")
                 .anyRequest().authenticated()
             )

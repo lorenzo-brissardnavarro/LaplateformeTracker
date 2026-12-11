@@ -74,3 +74,24 @@ document.addEventListener("DOMContentLoaded", async function(e) {
         console.error("Erreur lors de la récupération des informations du student connecté:", error);
     }
 });
+
+
+document.getElementById("pdfButton").addEventListener("click", async () => {
+    try {
+        const response = await fetch("/api/students/pdf");
+
+        if(!response.ok) {
+            throw new Error("Erreur lors du téléchargement");
+        }
+
+        const blob = await response.blob();
+        const url = window.URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "bulletin.pdf";
+        link.click();
+        window.URL.revokeObjectURL(url);
+    } catch (error) {
+        console.error("Erreur lors du téléchargement");
+    }
+})
