@@ -14,7 +14,7 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(new Error(404, ex.getMessage()));
     }
 
-    @ExceptionHandler(StudentNotFoundException.class)
+    @ExceptionHandler(GradeNotFoundException.class)
     public ResponseEntity<Error> handleGradeNotFound(GradeNotFoundException ex) {
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(new Error(404, ex.getMessage()));
     }
