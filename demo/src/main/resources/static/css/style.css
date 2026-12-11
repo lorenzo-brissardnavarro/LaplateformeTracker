@@ -299,6 +299,14 @@ label {
     text-align: end;
 }
 
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2em;
+    margin-top: 1em;
+}
+
 .notification {
   position: fixed;
   bottom: 20px;

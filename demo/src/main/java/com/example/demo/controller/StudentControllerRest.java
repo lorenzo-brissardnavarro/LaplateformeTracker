@@ -20,6 +20,7 @@ import com.example.demo.dto.StudentDTO;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -85,7 +86,7 @@ public class StudentControllerRest {
     }
 
     @GetMapping("/all-pagination")
-    public Page<Student> getAllStudents(Pageable pageable) {
+    public Page<Student> getAllStudents(@PageableDefault(size = 5) Pageable pageable) {
         return studentService.getAllStudents(pageable);
     }
 

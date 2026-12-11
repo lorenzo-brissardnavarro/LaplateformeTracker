@@ -46,24 +46,39 @@ formRegister.addEventListener("submit", async function(e) {
 
 
 
+let currentPage = 0;
+const pageSize = 3;
 
-document.addEventListener("DOMContentLoaded", async function(e) {
-  try {
-    const response = await fetch("/api/students/all", {
+async function getStudents(page = 0) {
+    try {
+    const response = await fetch(`/api/students/all-pagination?page=${page}&size=${pageSize}`, {
       method: "GET",
       headers: {
         "Content-Type": "application/json",
         [header]: token
       }
     });
+
     if (!response.ok) {
       throw new Error(`Erreur HTTP : ${response.status}`);
     }
     const data = await response.json();
+    currentPage = data.number;
+    displayStudents(data.content);
+    updatePagination(data);
+
+    } catch (error) {
+    showNotification("Echec de la requête", "red");
+  }
+}
+
+
+function displayStudents(students) {
 
     const tbody = document.getElementById("textTab");
+    tbody.innerHTML = "";
 
-    data.forEach((student) => {
+    students.forEach((student) => {
         const tr = document.createElement("tr");
 
         const tdNom = document.createElement("td");
@@ -158,7 +173,7 @@ document.addEventListener("DOMContentLoaded", async function(e) {
                     showNotification(error.message, "red");
                 } else {
                     showNotification(result, "green");
-                    tr.remove();
+                    getStudents(currentPage);
                 }
             } catch (error) {
                 showNotification("Echec de la suppression", "red");
@@ -167,17 +182,42 @@ document.addEventListener("DOMContentLoaded", async function(e) {
 
         const div = document.createElement("div");
         div.classList.add("btn-group");
-        div.appendChild(BtnNotes);
-        div.appendChild(BtnPut);
-        div.appendChild(BtnDelete);
+        div.append(BtnNotes, BtnPut, BtnDelete);
         tdActions.appendChild(div);
         tr.append(tdNom, tdPrenom, tdAge, tdEmail, tdActions);
         tbody.appendChild(tr);
-        document.getElementById("tab").appendChild(tbody);
     });
+}
 
-  } catch (error) {
-    showNotification("Echec de la requête", "red");
-  }
-});
+
+function updatePagination(data) {
+    if(data.totalPages > 0) {
+        const page = data.number + 1;
+       document.getElementById("pageNumber").textContent = "Page " + page + " / " + data.totalPages;
+    } else {
+        document.getElementById("pageNumber").textContent = "Aucune page";
+    }
+
+    document.getElementById("previous").disabled = data.first || data.totalPages === 0;
+    document.getElementById("next").disabled = data.last || data.totalPages === 0;
+}
+
+
+
+document.getElementById("previous").addEventListener("click", () => {
+    if(currentPage > 0) {
+        getStudents(currentPage - 1);
+    }
+})
+
+
+document.getElementById("next").addEventListener("click", () => {
+    getStudents(currentPage + 1);
+})
+
+
+document.addEventListener("DOMContentLoaded", () => {
+    getStudents();
+})
+
 
