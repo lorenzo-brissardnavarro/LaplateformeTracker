@@ -1,0 +1,64 @@
+package com.example.demo.service;
+
+import java.io.IOException;
+import java.util.List;
+
+import com.example.demo.model.Grade;
+import com.example.demo.model.Student;
+import com.lowagie.text.Document;
+import com.lowagie.text.Element;
+import com.lowagie.text.Paragraph;
+import com.lowagie.text.pdf.PdfPTable;
+import com.lowagie.text.pdf.PdfWriter;
+
+import jakarta.servlet.http.HttpServletResponse;
+
+public class PdfService {
+
+    public void studentReport(HttpServletResponse response, Student student, List<Grade> grades, Double average) throws IOException {
+        Document document = new Document();
+        PdfWriter.getInstance(document, response.getOutputStream());
+
+        document.open();
+
+        Paragraph title = new Paragraph("Bulletin de notes");
+        title.setAlignment(Element.ALIGN_CENTER);
+        document.add(title);
+
+        document.add(new Paragraph("Vos informations"));
+
+        PdfPTable studentTable = new PdfPTable(2);
+
+        studentTable.addCell("Nom");
+        studentTable.addCell(student.getLast_name());
+
+        studentTable.addCell("Prénom");
+        studentTable.addCell(student.getFirst_name());
+
+        studentTable.addCell("Age");
+        studentTable.addCell(Integer.toString(student.getAge()));
+
+        studentTable.addCell("Email");
+        studentTable.addCell(student.getEmail());
+        document.add(studentTable);
+
+        document.add(new Paragraph("Vos notes"));
+
+
+        PdfPTable gradeTable = new PdfPTable(2);
+
+        gradeTable.addCell("Matière");
+        gradeTable.addCell("Note");
+
+        for(Grade grade : grades) {
+            gradeTable.addCell(grade.getSubject());
+            gradeTable.addCell(Float.toString(grade.getValue()));
+        }
+        document.add(gradeTable);
+
+        document.add(new Paragraph("Moyenne générale : " + average));
+
+        
+        document.close();
+    }
+}

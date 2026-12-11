@@ -1,10 +1,18 @@
 package com.example.demo.controller;
 import com.example.demo.model.Student;
+import com.example.demo.model.Grade;
+
+import java.io.IOException;
 import java.util.List;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import com.example.demo.service.StudentService;
 
+import com.example.demo.service.GradeService;
+import com.example.demo.service.PdfService;
+import com.example.demo.service.StudentService;
+import com.lowagie.text.DocumentException;
+
+import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
 
 import com.example.demo.dto.StudentConnectedDTO;
@@ -24,10 +32,15 @@ import org.springframework.web.bind.annotation.PutMapping;
 @RequestMapping("api/students")
 public class StudentControllerRest {
     
+    
     private final StudentService studentService;
+    private final GradeService gradeService;
+    private final PdfService pdfService;
 
-    public StudentControllerRest(StudentService studentService) {
+    public StudentControllerRest(StudentService studentService, GradeService gradeService, PdfService pdfService) {
         this.studentService = studentService;
+        this.gradeService = gradeService;
+        this.pdfService = pdfService;
     }
 
     @GetMapping("/all")
@@ -56,6 +69,17 @@ public class StudentControllerRest {
     @GetMapping("/me")
     public StudentConnectedDTO getConnectedStudent(Authentication authentication) {
         return studentService.getConnectedStudent(authentication.getName());
+    }
+
+    @GetMapping("/pdf")
+    public void exportPDF(Authentication authentication, HttpServletResponse response) throws IOException, DocumentException {
+        Student student = studentService.findByEmail(authentication.getName());
+        List<Grade> grades = gradeService.getGradesByStudentEmail(authentication.getName());
+        Double average = gradeService.getMyAvg(authentication.getName());
+
+        response.setContentType("application/pdf");
+        response.setHeader("Content-Disposition", "attachment; filename=bulletin.pdf");
+        pdfService.studentReport(response, student, grades, average);
     }
 
 }

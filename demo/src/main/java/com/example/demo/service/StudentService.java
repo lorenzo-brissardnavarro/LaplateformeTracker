@@ -60,4 +60,12 @@ public class StudentService {
         return new StudentConnectedDTO(student.getFirst_name(), student.getLast_name(), student.getAge(), student.getEmail());
     }
 
+    public Student findByEmail(String email) {
+        Student student = studentRepository.findByEmail(email);
+        if (student == null) {
+            throw new StudentNotFoundException("Aucun étudiant avec l'email : " + email);
+        }
+        return student;
+    }
+
 }
