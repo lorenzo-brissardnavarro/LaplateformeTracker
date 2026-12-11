@@ -47,17 +47,36 @@ addGradeForm.addEventListener("submit", async function(e) {
 
 document.addEventListener("DOMContentLoaded", async function(e) {
   try {
-    const response = await fetch("/api/grades/" + studentId, {
-      method: "GET",
-      headers: {
-        "Content-Type": "application/json",
-        [header]: token
-      }
-    });
-    if (!response.ok) {
+    const [responseGrades, responseAVG] = await Promise.all([
+        fetch("/api/grades/" + studentId, {
+            method: "GET",
+            headers: {
+                "Content-Type": "application/json",
+                [header]: token
+            }
+        }),
+        fetch("/api/grades/" + studentId + "/avg", {
+            method: "GET",
+            headers: {
+                "Content-Type": "application/json",
+                [header]: token
+            }
+        }),
+    ]);
+    
+    if (!responseGrades.ok || !responseAVG.ok) {
       throw new Error(`Erreur HTTP : ${response.status}`);
     }
-    const data = await response.json();
+    const data = await responseGrades.json();
+    const avg = await responseAVG.json();
+
+    if(avg !== 0.0) {
+        const avgText = document.createElement("p");
+        avgText.textContent = "Moyenne générale de " + avg + " / 20";
+        avgText.classList.add("grade");
+        document.getElementById("putForm").after(avgText);
+    }
+    
 
     if (data.length === 0) {
         const text = document.createElement("p");
@@ -156,6 +175,8 @@ document.addEventListener("DOMContentLoaded", async function(e) {
         });
         document.getElementById("tab").appendChild(tbody);
     }
+
+    
   } catch (error) {
     showNotification("Echec de la requête", "red");
   }

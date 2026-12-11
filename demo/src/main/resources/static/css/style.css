@@ -291,7 +291,13 @@ label {
     font-weight: 600;
 }
 
-
+.grade {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--secondary);
+    margin-top: 1em;
+    text-align: end;
+}
 
 .notification {
   position: fixed;
