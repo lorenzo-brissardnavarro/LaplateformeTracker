@@ -18,6 +18,7 @@ import jakarta.servlet.http.HttpServletResponse;
 @Service
 public class PdfService {
 
+    // To provide details of the structure and content of a student's report card in PDF format when it is created
     public void studentReport(HttpServletResponse response, Student student, List<Grade> grades, Double average) throws IOException {
         Document document = new Document();
         PdfWriter.getInstance(document, response.getOutputStream());

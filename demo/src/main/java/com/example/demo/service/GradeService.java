@@ -21,11 +21,13 @@ public class GradeService {
         this.studentRepository = studentRepository;
     }
 
+    // To retrieve a student’s grades from their ID
     public List<Grade> getGradesByStudentId(Long studentId) {
         studentRepository.findById(studentId).orElseThrow(() -> new StudentNotFoundException("Aucun étudiant avec l'id : " + studentId));
         return gradeRepository.findByStudentId(studentId);
     }
 
+    // To add a new note
     public void addGrade(GradeDTO gradeDTO) {
         Grade grade = new Grade();
         grade.setSubject(gradeDTO.getSubject());
@@ -35,6 +37,7 @@ public class GradeService {
         gradeRepository.save(grade);
     }
 
+    // To update a note using its ID
     public void updateGrade(Long id, GradeUpdateDTO gradeUpdateDTO) {
         Grade grade = gradeRepository.findById(id).orElseThrow(() -> new GradeNotFoundException("Aucune note avec l'id : " + id));
         grade.setSubject(gradeUpdateDTO.getSubject());
@@ -42,11 +45,13 @@ public class GradeService {
         gradeRepository.save(grade);
     }
 
+    // To delete a note using its ID
     public void deleteById(Long id) {
         Grade grade = gradeRepository.findById(id).orElseThrow(() -> new GradeNotFoundException("Aucune note avec l'id : " + id));
         gradeRepository.delete(grade);
     }
 
+    // To retrieve the grades of the student currently logged in during the session
     public List<Grade> getGradesByStudentEmail(String email) {
         Student student = studentRepository.findByEmail(email);
         if (student == null) {
@@ -55,6 +60,7 @@ public class GradeService {
         return gradeRepository.findByStudentEmail(email);
     }
 
+    // To calculate a student's average grades based on their ID
     public Double findAverageByStudentId(Long studentId) {
         Double avg = gradeRepository.findAverageByStudentId(studentId);
         if (avg == null) {
@@ -63,6 +69,7 @@ public class GradeService {
         return avg;
     }
 
+    // To calculate the average grades of the student currently logged in during the session
     public Double getMyAvg(String email) {
         Student student = studentRepository.findByEmail(email);
         if (student == null) {

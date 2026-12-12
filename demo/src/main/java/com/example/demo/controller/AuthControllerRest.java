@@ -36,6 +36,7 @@ public class AuthControllerRest {
     @PostMapping("/login")
     public ResponseEntity<StudentResponseDTO> loginStudent(@Valid @RequestBody StudentLoginDTO studentLoginDTO, StudentResponseDTO studentResponseDTO, HttpServletRequest request, HttpServletResponse response) {
         try {
+            // To manage authentication and the session
             Authentication auth = authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(studentLoginDTO.getEmail(), studentLoginDTO.getPassword()));
             SecurityContext context = SecurityContextHolder.createEmptyContext();
             context.setAuthentication(auth);

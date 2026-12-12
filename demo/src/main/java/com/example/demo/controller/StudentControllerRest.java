@@ -46,34 +46,40 @@ public class StudentControllerRest {
         this.pdfService = pdfService;
     }
 
+    // To retrieve the list of all students 
     @GetMapping("/all")
     public List<Student> getAllStudents() {
         return studentService.getAllStudents();
     }
 
+    // To add a new student
     @PostMapping("/add")
     public String addStudent(@Valid @RequestBody StudentDTO studentDTO) {
         studentService.addStudent(studentDTO);
         return "Étudiant ajouté avec succès";
     }
 
+    // To update a student’s details using their ID
     @PutMapping("/update/{id}")
     public String putStudent(@PathVariable Long id, @Valid @RequestBody StudentConnectedDTO studentConnectedDTO) {
         studentService.updateStudent(id, studentConnectedDTO);
         return "Informations mises à jour";
     }
 
+    // To remove a student using their ID
     @DeleteMapping("/delete/{id}")
     public String deleteStudent(@PathVariable Long id) {
         studentService.deleteById(id);
         return "Étudiant supprimé avec succès";
     }
 
+    // To retrieve the details of the student currently logged in
     @GetMapping("/me")
     public StudentConnectedDTO getConnectedStudent(Authentication authentication) {
         return studentService.getConnectedStudent(authentication.getName());
     }
 
+    // To handle the transfer of the information to be displayed in the PDF file
     @GetMapping("/pdf")
     public void exportPDF(Authentication authentication, HttpServletResponse response) throws IOException, DocumentException {
         Student student = studentService.findByEmail(authentication.getName());
@@ -85,6 +91,7 @@ public class StudentControllerRest {
         pdfService.studentReport(response, student, grades, average);
     }
 
+    // To retrieve a list of all students using the pagination system built into Spring Boot
     @GetMapping("/all-pagination")
     public Page<Student> getAllStudents(@PageableDefault(size = 5) Pageable pageable) {
         return studentService.getAllStudents(pageable);

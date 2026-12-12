@@ -24,7 +24,9 @@ public class SecurityConfig {
                 .requestMatchers("/", "/login").permitAll()
                 .requestMatchers("/api/auth/login").permitAll()
                 .requestMatchers("/js/**", "/css/**", "/images/**").permitAll()
+                // Request authorised only for the “Student” role
                 .requestMatchers("/intranet", "/api/students/me", "/api/grades/myGrades", "/api/grades/myAvg", "/api/students/pdf").hasRole("STUDENT")
+                // Request authorised only for the Admin role
                 .requestMatchers("/admin", "/grades", "/api/students/**", "/api/grades/**").hasRole("ADMIN")
                 .anyRequest().authenticated()
             )
@@ -48,11 +50,13 @@ public class SecurityConfig {
     }
 
     @Bean
+    // To encrypt the password
     public BCryptPasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
 
     @Bean
+    // To verify a user’s identity based on an authentication request
     public AuthenticationManager authenticationManager(UserDetailsService userDetailsService, PasswordEncoder passwordEncoder) {
         DaoAuthenticationProvider authenticationProvider = new DaoAuthenticationProvider(userDetailsService);
         authenticationProvider.setPasswordEncoder(passwordEncoder);
