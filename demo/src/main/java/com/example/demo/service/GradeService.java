@@ -54,4 +54,20 @@ public class GradeService {
         }
         return gradeRepository.findByStudentEmail(email);
     }
+
+    public Double findAverageByStudentId(Long studentId) {
+        Double avg = gradeRepository.findAverageByStudentId(studentId);
+        if (avg == null) {
+            return 0.0;
+        }
+        return avg;
+    }
+
+    public Double getMyAvg(String email) {
+        Student student = studentRepository.findByEmail(email);
+        if (student == null) {
+            throw new StudentNotFoundException("Aucun étudiant avec l'email : " + email);
+        }
+        return findAverageByStudentId(student.getId());
+    }
 }

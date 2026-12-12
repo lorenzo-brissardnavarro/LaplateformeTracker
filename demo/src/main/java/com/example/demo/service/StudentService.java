@@ -7,6 +7,8 @@ import com.example.demo.dto.StudentConnectedDTO;
 import com.example.demo.dto.StudentDTO;
 import com.example.demo.exception.StudentNotFoundException;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
 @Service
@@ -58,6 +60,18 @@ public class StudentService {
             throw new StudentNotFoundException("Aucun étudiant avec l'email : " + email);
         }
         return new StudentConnectedDTO(student.getFirst_name(), student.getLast_name(), student.getAge(), student.getEmail());
+    }
+
+    public Student findByEmail(String email) {
+        Student student = studentRepository.findByEmail(email);
+        if (student == null) {
+            throw new StudentNotFoundException("Aucun étudiant avec l'email : " + email);
+        }
+        return student;
+    }
+
+    public Page<Student> getAllStudents(Pageable pageable) {
+        return studentRepository.findByRole("STUDENT", pageable);
     }
 
 }

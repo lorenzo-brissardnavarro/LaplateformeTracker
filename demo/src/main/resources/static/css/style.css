@@ -291,7 +291,21 @@ label {
     font-weight: 600;
 }
 
+.grade {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--secondary);
+    margin-top: 1em;
+    text-align: end;
+}
 
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2em;
+    margin-top: 1em;
+}
 
 .notification {
   position: fixed;
