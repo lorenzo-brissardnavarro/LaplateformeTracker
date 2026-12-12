@@ -23,16 +23,21 @@ formLogin.addEventListener("submit", async function(e) {
 
         const jsonResponse = await response.json();
         if (response.ok) {
-            if (jsonResponse.role === "ROLE_ADMIN") {
-                window.location.href = "/admin";
-            } else if (jsonResponse.role === "ROLE_STUDENT") {
-                window.location.href = "/intranet";
-            }
+            showNotification(jsonResponse.message, "green");
+
+            setTimeout(() => {
+                if (jsonResponse.role === "ROLE_ADMIN") {
+                    window.location.href = "/admin";
+                } else if (jsonResponse.role === "ROLE_STUDENT") {
+                    window.location.href = "/intranet";
+                }
+            }, 2000);
+            
         } else {
-            alert(jsonResponse.message);
+            showNotification(jsonResponse.message, "red");
         }
     } catch (error) {
-        console.error(error);
+        showNotification("Une erreur est survenue", "red");
     }
 
 });

@@ -46,6 +46,7 @@ public class AuthControllerRest {
             studentResponseDTO.setRole(auth.getAuthorities().iterator().next().getAuthority());
             return ResponseEntity.ok(studentResponseDTO);
         } catch (AuthenticationException e) {
+            studentResponseDTO.setMessage("Email ou mot de passe incorrect");
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(studentResponseDTO);
         }
     }
