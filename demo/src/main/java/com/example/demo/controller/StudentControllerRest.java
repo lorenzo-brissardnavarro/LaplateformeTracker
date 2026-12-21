@@ -97,4 +97,9 @@ public class StudentControllerRest {
         return studentService.getAllStudents(pageable);
     }
 
+    @GetMapping("/check/{id}")
+    public void checkStudentExists(@PathVariable Long id) {
+        studentService.checkStudentExists(id);
+    }
+
 }

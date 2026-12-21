@@ -12,4 +12,6 @@ public interface StudentRepository extends JpaRepository<Student, Long> {
     List<Student> findByRole(String role);
 
     Page<Student> findByRole(String role, Pageable pageable);
+
+    boolean existsById(Long id);
 }

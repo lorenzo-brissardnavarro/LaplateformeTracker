@@ -33,6 +33,16 @@ addGradeForm.addEventListener("submit", async function(e) {
 
 async function getGrades() {
     try {
+        const responseStudent = await apiFetch("api/students/check/" + studentId, "GET");
+        if (!responseStudent.ok) {
+            if (responseStudent.status === 404) {
+                window.location.href = "/404";
+                return;
+            }
+        }
+        
+            
+
         const [responseGrades, responseAVG] = await Promise.all([
             apiFetch("/api/grades/" + studentId, "GET", null, "json"),
             apiFetch("/api/grades/" + studentId + "/avg", "GET", null, "json")

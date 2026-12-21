@@ -36,5 +36,11 @@ public class PageDisplayController {
     public String showGradesPage() {
         return "grades";
     }
+
+    // Display the 404 error page
+    @GetMapping("/404")
+    public String show404Page() {
+        return "error/404";
+    }
     
 }

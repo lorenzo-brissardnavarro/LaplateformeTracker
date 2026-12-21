@@ -80,4 +80,10 @@ public class StudentService {
         return studentRepository.findByRole("STUDENT", pageable);
     }
 
+    public void checkStudentExists(Long id) {
+        if(!studentRepository.existsById(id)) {
+            throw new StudentNotFoundException("Etudiant introuvable");
+        }
+    }
+
 }
