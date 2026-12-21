@@ -1,6 +1,8 @@
+// retrieving the token required for API calls
 const token = document.querySelector('meta[name="_csrf"]')?.getAttribute('content');
 const header = document.querySelector('meta[name="_csrf_header"]')?.getAttribute('content');
 
+// a reusable function for making an API call
 async function apiFetch(url, method = "GET", data = null, responseType = "text") {
     const options = {
         method: method,

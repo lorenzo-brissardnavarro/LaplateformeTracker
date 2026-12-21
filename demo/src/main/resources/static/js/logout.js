@@ -1,3 +1,4 @@
+// When the user presses the logout button, an API call is made to end the active session
 document.getElementById('logoutButton').addEventListener('click', async () => {
     try {
         const response = await apiFetch('/api/auth/logout', "POST");

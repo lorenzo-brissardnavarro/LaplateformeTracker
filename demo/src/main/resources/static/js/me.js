@@ -1,3 +1,4 @@
+// function to retrieve all the details (surname, first name, age, email address, marks and average) of the currently logged-in user
 async function getStudent() {
     try {
         const [responseStudent, responseGrades, responseAVG] = await Promise.all([
@@ -20,7 +21,7 @@ async function getStudent() {
     }
 }
 
-
+// function to display all the retrieved information
 function displayStudent(student, grades, avg) {
     document.getElementById("userName").textContent = "Bonjour, " + student.first_name + " " + student.last_name;
     document.getElementById("userAvatar").textContent = student.first_name.charAt(0);
@@ -30,6 +31,7 @@ function displayStudent(student, grades, avg) {
     document.getElementById("email").textContent = student.email;
     document.getElementById("age").textContent = student.age + " ans";
 
+    // If the average is not zero, it can be displayed
     if(avg !== 0.0) {
         const avgText = document.createElement("p");
         avgText.textContent = "Moyenne générale de " + avg + " / 20";
@@ -37,6 +39,7 @@ function displayStudent(student, grades, avg) {
         document.getElementById("textTab").after(avgText);
     }
     
+    // If the student has no grades, a message is displayed; otherwise, a loop is used to iterate through and display each grade
     const container = document.getElementById("textTab");
     if(grades.length === 0) {
         const text = document.createElement("p");
@@ -73,7 +76,7 @@ document.addEventListener("DOMContentLoaded", async function(e) {
     getStudent();
 });
 
-
+// If the user clicks on the PDF button, an API call is made to retrieve the data, add it to the PDF template and then initiate the file download
 document.getElementById("pdfButton").addEventListener("click", async () => {
     try {
         const response = await apiFetch("/api/students/pdf", "GET", null, "blob");

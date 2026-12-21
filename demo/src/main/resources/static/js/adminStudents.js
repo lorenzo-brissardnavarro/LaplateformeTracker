@@ -1,19 +1,18 @@
-
-// Variables pour les champs du formulaire
+// variables for the form to add a new student
 const formRegister = document.getElementById('registerForm');
 const firstnameInput = document.getElementById('firstname');
 const lastnameInput = document.getElementById('lastname');
 const ageInput = document.getElementById('age');
 const emailInput = document.getElementById('email');
 
-
+// We handle the submission of the form for adding a new student
 formRegister.addEventListener("submit", async function(e) {
     e.preventDefault();
 
-    // Si les données sont correctes, on peut les stocker
+    // we retrieve the data to send it
     const data = {first_name: firstnameInput.value.trim(), last_name: lastnameInput.value.trim(), age: Number(ageInput.value), email: emailInput.value.trim(), password: String(firstnameInput.value.trim().toLowerCase() + lastnameInput.value.trim().toLowerCase()) + "123"};
     try {
-        // Appel API et envoi des données
+        // API call to send the data
         const response = await apiFetch("/api/students/add", "POST", data);
 
         if (response.ok) {
@@ -32,10 +31,11 @@ formRegister.addEventListener("submit", async function(e) {
 });
 
 
-
+// variables for managing pagination
 let currentPage = 0;
 const pageSize = 3;
 
+// Retrieving students based on the current page and the number of students per page
 async function getStudents(page = 0) {
     try {
         const response = await apiFetch(`/api/students/all-pagination?page=${page}&size=${pageSize}`, "GET", null, "json");
@@ -53,7 +53,7 @@ async function getStudents(page = 0) {
   }
 }
 
-
+// display of students retrieved from the database
 function displayStudents(students) {
 
     const tbody = document.getElementById("textTab");
@@ -104,6 +104,7 @@ function displayStudents(students) {
             window.location.href = `grades?studentId=${student.id}`;
         });
 
+        // managing changes to a student’s personal information
         const BtnPut = document.createElement("button");
         BtnPut.classList.add("btn", "btn-secondary");
         BtnPut.textContent = "Modifier";
@@ -125,7 +126,7 @@ function displayStudents(students) {
             }
         })
 
-
+        // Process for removing a student
         const BtnDelete = document.createElement("button");
         BtnDelete.textContent = "Supprimer";
         BtnDelete.classList.add("btn", "btn-danger");
@@ -156,11 +157,11 @@ function displayStudents(students) {
     });
 }
 
-
+// paginating to update the display of the buttons and disable them if necessary
 function updatePagination(data) {
     if(data.totalPages > 0) {
         const page = data.number + 1;
-       document.getElementById("pageNumber").textContent = "Page " + page + " / " + data.totalPages;
+        document.getElementById("pageNumber").textContent = "Page " + page + " / " + data.totalPages;
     } else {
         document.getElementById("pageNumber").textContent = "Aucune page";
     }
@@ -170,19 +171,19 @@ function updatePagination(data) {
 }
 
 
-
+// If the user presses the ‘Back’ button, they will return to the previous page
 document.getElementById("previous").addEventListener("click", () => {
     if(currentPage > 0) {
         getStudents(currentPage - 1);
     }
 })
 
-
+// If the user clicks the ‘Next’ button, they will be taken to the next page
 document.getElementById("next").addEventListener("click", () => {
     getStudents(currentPage + 1);
 })
 
-
+// As soon as the DOM has loaded, the method is called to retrieve the students
 document.addEventListener("DOMContentLoaded", () => {
     getStudents();
 })

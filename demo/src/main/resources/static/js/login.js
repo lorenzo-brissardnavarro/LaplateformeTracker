@@ -1,17 +1,17 @@
-// Variables pour les champs du formulaire
+// variables for the login form
 const formLogin = document.getElementById('loginForm');
 const emailInput = document.getElementById('email');
 const passwordInput = document.getElementById('password');
 
-
+// when the login form is submitted
 formLogin.addEventListener("submit", async function(e) {
     e.preventDefault();
 
-    // Si les données sont correctes, on peut les stocker
+    // retrieval of entered data
     const data = {email: emailInput.value.trim(), password: passwordInput.value.trim()};
 
     try {
-        // Appel API et envoi des données
+        // API call to send the data
         const response = await apiFetch("/api/auth/login", "POST", data, "json");
 
         if (response.ok) {

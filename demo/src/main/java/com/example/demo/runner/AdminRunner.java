@@ -18,6 +18,7 @@ public class AdminRunner implements CommandLineRunner {
         this.passwordEncoder = passwordEncoder;
     }
 
+    // Using a runner to always have an active admin account (creating one if it doesn’t exist, or doing nothing otherwise)
     @Override 
     public void run(String... args) {
         if(!studentRepository.existsByEmail("admin@gmail.com")) {

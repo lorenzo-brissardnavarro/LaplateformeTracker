@@ -1,19 +1,19 @@
+// We get the ‘studentId’ parameter from the URL
 const parameters = new URLSearchParams(window.location.search);
 const studentId = parameters.get("studentId");
 
-// Variables pour les champs du formulaire
+// Variables relating to the form for adding notes
 const addGradeForm = document.getElementById('addGradeForm');
 const subjectInput = document.getElementById('subject');
 const valueInput = document.getElementById('value');
 
-
+// The form for adding a note has been submitted
 addGradeForm.addEventListener("submit", async function(e) {
     e.preventDefault();
 
-    // Si les données sont correctes, on peut les stocker
     const data = {subject: subjectInput.value.trim(), value: parseFloat(valueInput.value), student_id: Number(studentId)};
     try {
-        // Appel API et envoi des données
+        // API call to send the data
         const response = await apiFetch("/api/grades/add", "POST", data)
         
         if (response.ok) {
@@ -31,8 +31,10 @@ addGradeForm.addEventListener("submit", async function(e) {
 
 });
 
+// Retrieving a student’s grades based on their ID
 async function getGrades() {
     try {
+        // we check that the retrieved ID actually exists in the database
         const responseStudent = await apiFetch("api/students/check/" + studentId, "GET");
         if (!responseStudent.ok) {
             if (responseStudent.status === 404) {
@@ -40,9 +42,8 @@ async function getGrades() {
                 return;
             }
         }
-        
-            
 
+        // 2 API calls to retrieve the grades + the calculated average
         const [responseGrades, responseAVG] = await Promise.all([
             apiFetch("/api/grades/" + studentId, "GET", null, "json"),
             apiFetch("/api/grades/" + studentId + "/avg", "GET", null, "json")
@@ -60,12 +61,13 @@ async function getGrades() {
     }
 }
 
-
+// display of the student’s various grades
 function displayGrades(grades, avg) {
 
     const tbody = document.getElementById("textTab");
     tbody.innerHTML = "";
 
+    // If the average is not zero, it can be displayed on the page
     if(avg !== 0.0) {
         const avgText = document.createElement("p");
         avgText.textContent = "Moyenne générale de " + avg + " / 20";
@@ -73,6 +75,7 @@ function displayGrades(grades, avg) {
         document.getElementById("putForm").after(avgText);
     }
 
+    // If the student does not have a grade, a clear message is displayed; otherwise, a loop is used to iterate through and display each grade
     if (grades.length === 0) {
         const text = document.createElement("p");
         text.textContent = "Aucune note disponible.";
@@ -100,6 +103,7 @@ function displayGrades(grades, avg) {
             inputValue.innerText = grade.value;
             tdValue.appendChild(inputValue);
 
+            // We handle the modification of an existing note
             const tdActions = document.createElement("td");
             const BtnPut = document.createElement("button");
             BtnPut.textContent = "Modifier";
@@ -122,6 +126,7 @@ function displayGrades(grades, avg) {
                 }
             })
 
+            // We handle the deletion of an existing note
             const BtnDelete = document.createElement("button");
             BtnDelete.textContent = "Supprimer";
             BtnDelete.classList.add("btn", "btn-danger");
