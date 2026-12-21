@@ -1,9 +1,6 @@
 const parameters = new URLSearchParams(window.location.search);
 const studentId = parameters.get("studentId");
 
-const token = document.querySelector('meta[name="_csrf"]')?.getAttribute('content');
-const header = document.querySelector('meta[name="_csrf_header"]')?.getAttribute('content');
-
 // Variables pour les champs du formulaire
 const addGradeForm = document.getElementById('addGradeForm');
 const subjectInput = document.getElementById('subject');
@@ -17,24 +14,15 @@ addGradeForm.addEventListener("submit", async function(e) {
     const data = {subject: subjectInput.value.trim(), value: parseFloat(valueInput.value), student_id: Number(studentId)};
     try {
         // Appel API et envoi des données
-        const response = await fetch("/api/grades/add", {
-        method: "POST",
-        credentials: 'same-origin',
-        headers: {
-            "Content-Type": "application/json",
-            [header]: token
-        },
-        body: JSON.stringify(data)
-        });
-
-        const result = await response.text();
+        const response = await apiFetch("/api/grades/add", "POST", data)
+        
         if (response.ok) {
-            showNotification(result, "green");
+            showNotification(response.result, "green");
             setTimeout(() => {
                 window.location.href = "/grades?studentId=" + studentId;
             }, 2000);
         } else {
-            const error = await JSON.parse(result);
+            const error = JSON.parse(response.result);
             showNotification(error.message, "red");
         }
     } catch (error) {
@@ -43,32 +31,30 @@ addGradeForm.addEventListener("submit", async function(e) {
 
 });
 
+async function getGrades() {
+    try {
+        const [responseGrades, responseAVG] = await Promise.all([
+            apiFetch("/api/grades/" + studentId, "GET", null, "json"),
+            apiFetch("/api/grades/" + studentId + "/avg", "GET", null, "json")
+        ]);
+        
+        if (!responseGrades.ok || !responseAVG.ok) {
+        throw new Error(`Erreur HTTP : ${responseGrades.status} / ${responseAVG.status}`);
+        }
+        const grades = await responseGrades.result;
+        const avg = await responseAVG.result;
 
-
-document.addEventListener("DOMContentLoaded", async function(e) {
-  try {
-    const [responseGrades, responseAVG] = await Promise.all([
-        fetch("/api/grades/" + studentId, {
-            method: "GET",
-            headers: {
-                "Content-Type": "application/json",
-                [header]: token
-            }
-        }),
-        fetch("/api/grades/" + studentId + "/avg", {
-            method: "GET",
-            headers: {
-                "Content-Type": "application/json",
-                [header]: token
-            }
-        }),
-    ]);
-    
-    if (!responseGrades.ok || !responseAVG.ok) {
-      throw new Error(`Erreur HTTP : ${response.status}`);
+        displayGrades(grades, avg);
+    } catch (error) {
+        showNotification("Echec de la requête", "red");
     }
-    const data = await responseGrades.json();
-    const avg = await responseAVG.json();
+}
+
+
+function displayGrades(grades, avg) {
+
+    const tbody = document.getElementById("textTab");
+    tbody.innerHTML = "";
 
     if(avg !== 0.0) {
         const avgText = document.createElement("p");
@@ -76,17 +62,13 @@ document.addEventListener("DOMContentLoaded", async function(e) {
         avgText.classList.add("grade");
         document.getElementById("putForm").after(avgText);
     }
-    
 
-    if (data.length === 0) {
+    if (grades.length === 0) {
         const text = document.createElement("p");
         text.textContent = "Aucune note disponible.";
         document.getElementById("putForm").replaceWith(text);
     } else {
-
-        const tbody = document.getElementById("textTab");
-
-        data.forEach((grade) => {
+        grades.forEach((grade) => {
             const tr = document.createElement("tr");
 
             const tdSubject = document.createElement("td");
@@ -117,21 +99,13 @@ document.addEventListener("DOMContentLoaded", async function(e) {
                 e.preventDefault();
                 const data = {subject: inputSubject.value.trim(), value: parseFloat(inputValue.value), student_id: Number(studentId)};
                 try {
-                    const response = await fetch(`/api/grades/update/${grade.id}`, {
-                        method: "PUT",
-                        headers: {
-                            "Content-Type": "application/json",
-                            [header]: token
-                        },
-                        body: JSON.stringify(data)
-                    });
+                    const response = await apiFetch(`/api/grades/update/${grade.id}`, "PUT", data);
                 
-                    const result = await response.text();
                     if (!response.ok) {
-                        const error = await JSON.parse(result);
+                        const error = JSON.parse(response.result);
                         showNotification(error.message, "red");
                     } else {
-                        showNotification(result, "green");
+                        showNotification(response.result, "green");
                     }
                 } catch (error) {
                     showNotification("Echec de la mise à jour", "red");
@@ -145,20 +119,14 @@ document.addEventListener("DOMContentLoaded", async function(e) {
             BtnDelete.addEventListener("click", async function(e) {
                 e.preventDefault();
                 try {
-                    const response = await fetch(`/api/grades/delete/${grade.id}`, {
-                        method: "DELETE",
-                        headers: {
-                            [header]: token
-                        }
-                    });
+                    const response = await apiFetch(`/api/grades/delete/${grade.id}`, "DELETE")
 
-                    const result = await response.text();
                     if (!response.ok) {
-                        const error = await JSON.parse(result);
+                        const error = JSON.parse(response.result);
                         showNotification(error.message, "red");
                     } else {
-                        showNotification(result, "green");
-                        tr.remove();
+                        showNotification(response.result, "green");
+                        getGrades();
                     }
                 } catch (error) {
                     showNotification("Echec de la suppression", "red");
@@ -167,17 +135,14 @@ document.addEventListener("DOMContentLoaded", async function(e) {
 
             const div = document.createElement("div");
             div.classList.add("btn-group");
-            div.appendChild(BtnPut);
-            div.appendChild(BtnDelete);
+            div.append(BtnPut ,BtnDelete);
             tdActions.appendChild(div);
             tr.append(tdSubject, tdValue, tdActions);
             tbody.appendChild(tr);
         });
-        document.getElementById("tab").appendChild(tbody);
     }
+}
 
-    
-  } catch (error) {
-    showNotification("Echec de la requête", "red");
-  }
+document.addEventListener("DOMContentLoaded", async function(e) {
+    getGrades();
 });

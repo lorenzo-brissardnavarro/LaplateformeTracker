@@ -1,6 +1,3 @@
-const token = document.querySelector('meta[name="_csrf"]')?.getAttribute('content');
-const header = document.querySelector('meta[name="_csrf_header"]')?.getAttribute('content');
-
 
 // Variables pour les champs du formulaire
 const formRegister = document.getElementById('registerForm');
@@ -17,25 +14,15 @@ formRegister.addEventListener("submit", async function(e) {
     const data = {first_name: firstnameInput.value.trim(), last_name: lastnameInput.value.trim(), age: Number(ageInput.value), email: emailInput.value.trim(), password: String(firstnameInput.value.trim().toLowerCase() + lastnameInput.value.trim().toLowerCase()) + "123"};
     try {
         // Appel API et envoi des données
-        const response = await fetch("/api/students/add", {
-        method: "POST",
-        credentials: 'same-origin',
-        headers: {
-            "Content-Type": "application/json",
-            [header]: token
-        },
-        body: JSON.stringify(data)
-        });
-
-        const result = await response.text();
+        const response = await apiFetch("/api/students/add", "POST", data);
 
         if (response.ok) {
-            showNotification(result, "green");
+            showNotification(response.result, "green");
             setTimeout(() => {
                 window.location.href = "/admin";
             }, 2000);
         } else {
-            const error = JSON.parse(result);
+            const error = JSON.parse(response.result);
             showNotification(error.message, "red");
         }
     } catch (error) {
@@ -51,21 +38,15 @@ const pageSize = 3;
 
 async function getStudents(page = 0) {
     try {
-    const response = await fetch(`/api/students/all-pagination?page=${page}&size=${pageSize}`, {
-      method: "GET",
-      headers: {
-        "Content-Type": "application/json",
-        [header]: token
-      }
-    });
+        const response = await apiFetch(`/api/students/all-pagination?page=${page}&size=${pageSize}`, "GET", null, "json");
 
-    if (!response.ok) {
-      throw new Error(`Erreur HTTP : ${response.status}`);
-    }
-    const data = await response.json();
-    currentPage = data.number;
-    displayStudents(data.content);
-    updatePagination(data);
+        if (!response.ok) {
+        throw new Error(`Erreur HTTP : ${response.status}`);
+        }
+        const data = response.result;
+        currentPage = data.number;
+        displayStudents(data.content);
+        updatePagination(data);
 
     } catch (error) {
     showNotification("Echec de la requête", "red");
@@ -131,22 +112,13 @@ function displayStudents(students) {
             e.preventDefault();
             const data = {first_name: inputPrenom.value.trim(), last_name: inputNom.value.trim(), age: Number(inputAge.value), email: inputEmail.value.trim()};
             try {
-                const response = await fetch(`/api/students/update/${student.id}`, {
-                    method: "PUT",
-                    headers: {
-                        "Content-Type": "application/json",
-                        [header]: token
-                    },
-                    body: JSON.stringify(data)
-                });
-            
-                const result = await response.text();
+                const response = await apiFetch(`/api/students/update/${student.id}`, "PUT", data);
 
                 if (!response.ok) {
-                    const error = await JSON.parse(result);
+                    const error = JSON.parse(response.result);
                     showNotification(error.message, "red");
                 } else {
-                    showNotification(result, "green");
+                    showNotification(response.result, "green");
                 }
             } catch (error) {
                 showNotification("Echec de la mise à jour", "red");
@@ -161,18 +133,13 @@ function displayStudents(students) {
         BtnDelete.addEventListener("click", async function(e) {
             e.preventDefault();
             try {
-                const response = await fetch(`/api/students/delete/${student.id}`, {
-                    method: "DELETE",
-                    headers: {
-                        [header]: token
-                    }
-                });
-                const result = await response.text();
+                const response = await apiFetch(`/api/students/delete/${student.id}`, "DELETE");
+                
                 if (!response.ok) {
-                    const error = await JSON.parse(result);
+                    const error = JSON.parse(response.result);
                     showNotification(error.message, "red");
                 } else {
-                    showNotification(result, "green");
+                    showNotification(response.result, "green");
                     getStudents(currentPage);
                 }
             } catch (error) {

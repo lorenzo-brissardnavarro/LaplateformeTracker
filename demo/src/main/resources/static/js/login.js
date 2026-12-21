@@ -12,29 +12,21 @@ formLogin.addEventListener("submit", async function(e) {
 
     try {
         // Appel API et envoi des données
-        const response = await fetch("/api/auth/login", {
-        method: "POST",
-        credentials: 'same-origin',
-        headers: {
-            "Content-Type": "application/json"
-        },
-        body: JSON.stringify(data)
-        });
+        const response = await apiFetch("/api/auth/login", "POST", data, "json");
 
-        const jsonResponse = await response.json();
         if (response.ok) {
-            showNotification(jsonResponse.message, "green");
+            showNotification(response.result.message, "green");
 
             setTimeout(() => {
-                if (jsonResponse.role === "ROLE_ADMIN") {
+                if (response.result.role === "ROLE_ADMIN") {
                     window.location.href = "/admin";
-                } else if (jsonResponse.role === "ROLE_STUDENT") {
+                } else if (response.result.role === "ROLE_STUDENT") {
                     window.location.href = "/intranet";
                 }
             }, 2000);
             
         } else {
-            showNotification(jsonResponse.message, "red");
+            showNotification(response.result.message, "red");
         }
     } catch (error) {
         showNotification("Une erreur est survenue", "red");
