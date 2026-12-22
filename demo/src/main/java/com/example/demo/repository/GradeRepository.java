@@ -11,6 +11,6 @@ public interface GradeRepository extends JpaRepository<Grade, Long> {
     List<Grade> findByStudentId(Long studentId);
     List<Grade> findByStudentEmail(String email);
 
-    @Query("SELECT AVG(grade.value) from Grade grade where grade.student.id = :student_id")
+    @Query("SELECT ROUND(AVG(grade.value), 2) from Grade grade where grade.student.id = :student_id")
     Double findAverageByStudentId(@Param("student_id") Long student_id);
 }

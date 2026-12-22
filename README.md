@@ -11,7 +11,7 @@ Ce projet consiste à créer un système de gestion d'étudiants sous la forme d
 | Catégorie | Technologie |
 |---|---|
 | Langage | Java 27 |
-| Gestion de projet | Maven |
+| Gestion de projet | Trello |
 | Framework | Spring Boot 3 |
 | SGBD | PostgreSQL |
 | Persistance des données | Spring Data JPA (Hibernate) |
@@ -127,3 +127,12 @@ Une fois les différentes étapes de configuration terminées, vous pouvez lance
 Pour vous accompagner dans la configuration de l'environnement et de PostgreSQL, je vous recommande vivement ce tutoriel vidéo :
 
 [Découvrir le tutoriel sur YouTube](https://www.youtube.com/watch?v=pR5-lO5hgUA)
+
+
+### Collection Postman
+
+Pour tester les différents endpoints de l'API, vous pouvez récupérer la collection Postman ci-dessous :
+
+[Télécharger la collection Postman](postman/LaPlateforme_Tracker.postman_collection.json)
+
+Pour l'utiliser, ouvrez Postman, cliquez sur **Import**, puis sélectionnez le fichier JSON téléchargé.

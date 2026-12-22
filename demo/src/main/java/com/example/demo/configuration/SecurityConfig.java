@@ -2,6 +2,7 @@ package com.example.demo.configuration;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpStatus;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.ProviderManager;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
@@ -25,7 +26,7 @@ public class SecurityConfig {
                 .requestMatchers("/api/auth/login").permitAll()
                 .requestMatchers("/js/**", "/css/**", "/images/**").permitAll()
                 // Request authorised only for the “Student” role
-                .requestMatchers("/intranet", "/api/students/me", "/api/grades/myGrades", "/api/grades/myAvg", "/api/students/pdf").hasRole("STUDENT")
+                .requestMatchers("/intranet", "/api/students/me", "/api/students/pdf", "/api/grades/myGrades", "/api/grades/myAvg", "/api/students/pdf").hasRole("STUDENT")
                 // Request authorised only for the Admin role
                 .requestMatchers("/admin", "/grades", "/api/students/**", "/api/grades/**").hasRole("ADMIN")
                 .anyRequest().authenticated()
@@ -43,6 +44,12 @@ public class SecurityConfig {
                 .logoutUrl("/api/auth/logout")
                 .invalidateHttpSession(true)
                 .deleteCookies("JSESSIONID")
+                .logoutSuccessHandler((request, response, authentication) -> {
+                    response.setStatus(HttpStatus.OK.value());
+                    response.setContentType("application/json");
+                    response.setCharacterEncoding("UTF-8");
+                    response.getWriter().write("{\"message\":\"Déconnexion réussie\"}");
+                })
                 .permitAll()
             );
 
